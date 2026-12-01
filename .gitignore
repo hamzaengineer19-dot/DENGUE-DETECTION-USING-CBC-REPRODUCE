@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+# Keras Tuner and notebook outputs created on re-run
+untitled_project/
+keras_tuner_dir/
+/figures/
+dengue_reproduction_results.zip
+table*.csv
+novelty*.csv
+# Data (belongs to the paper's authors)
+CBC_Report.csv
+CBC Report.csv
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

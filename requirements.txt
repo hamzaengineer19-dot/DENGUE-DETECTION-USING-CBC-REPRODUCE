@@ -1,0 +1,19 @@
+# Packages used by notebooks/Dengue_CBC_Reproduction.ipynb
+# Versions are not pinned. The saved run used Python 3.13 and TensorFlow 2.21.0 on Google Colab.
+numpy
+pandas
+matplotlib
+seaborn
+scikit-learn
+imbalanced-learn
+xgboost
+lightgbm
+tensorflow
+keras-tuner
+lime
+shap
+einops
+pyyaml
+jupyter
+# Optional: the notebook tries the old TabPFN release and falls back to HistGradientBoosting if it fails.
+# pip install "tabpfn<1" --no-deps
