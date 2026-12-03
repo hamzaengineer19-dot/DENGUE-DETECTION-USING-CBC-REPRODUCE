@@ -1,0 +1,1296 @@
+Text output of every notebook cell, copied from the saved Colab run.
+
+########## Notebook cell 3 ##########
+TensorFlow 2.21.0 is ready.
+Setup done. SEED = 42 | FAST_MODE = False
+
+########## Notebook cell 4 ##########
+Paper numbers loaded.
+
+########## Notebook cell 6 ##########
+Please upload CBC_Report.csv now ...
+Saving CBC Report.csv to CBC Report.csv
+File used: CBC Report.csv | shape = (320, 15)
+        Serial      Date  Gender   Age  Haemoglobin   ESR    WBC  Neutrophil  \
+0  A2308164543  2/8/2023  Female  40.0         11.2  32.0  11.30        65.0   
+1  A2308164502  2/8/2023    Male  13.0         11.6  59.0   7.80        49.0   
+2  A2308164673  3/8/2023    Male  23.0         15.1   NaN   3.85        65.0   
+3  A2308164685  3/8/2023    Male  58.0          8.5   NaN  10.30        85.0   
+4  A2308164626  2/8/2023  Female  35.0         12.0  28.0   6.70        54.0   
+
+   Lymphocyte  Monocyte  Eosinophil  Basophil   RBC  Platelets    Result  
+0        23.0      10.0         2.0       0.0  4.04         30  Positive  
+1        42.0       9.0         0.0       0.0  4.34         40  Positive  
+2        25.0       9.0         1.0       0.0  5.43         30  Positive  
+3         6.0       6.0         3.0       0.0  3.00         30  Positive  
+4        20.0       4.0         1.0       0.0  4.30         40  Positive  
+
+########## Notebook cell 7 ##########
+TABLE 1. Summary of numerical features (paper: ESR mean 27.764, Platelets mean 110.316)
+              Min     Max     Mean  Standard Deviation
+Age          0.60   81.00   33.895              16.522
+Haemoglobin  1.70   19.20   12.614               2.566
+ESR          1.00  130.00   27.764              27.323
+WBC          0.54   32.60    7.590               4.901
+Neutrophil   4.00   92.00   59.441              16.168
+Lymphocyte   4.00   88.00   32.111              14.863
+Monocyte     1.00   29.00    6.617               3.257
+Eosinophil   0.00   11.00    1.996               1.614
+Basophil     0.00    2.00    0.008               0.117
+RBC          0.00    7.07    4.655               0.957
+Platelets    5.00  540.00  110.316             102.110
+
+Missing values per column (paper: ESR = 49, Basophil = 2, Neutrophil/Lymphocyte/Monocyte/Eosinophil/RBC = 1 each)
+ESR           49
+Neutrophil     1
+Lymphocyte     1
+Monocyte       1
+Eosinophil     1
+Basophil       2
+RBC            1
+
+Class counts (paper: 211 Positive, 109 Negative):
+Result
+Positive    211
+Negative    109
+
+Gender counts (paper: 200 Male, 120 Female):
+Gender
+Male      200
+Female    120
+
+########## Notebook cell 8 ##########
+Age bin counts: {'0-20': 54, '21-40': 178, '41-60': 62, '61-80': 25, '81-100': 1}  (paper: 54, 178, 62, 25, 1)
+
+########## Notebook cell 10 ##########
+Missing values BEFORE imputation: 56
+Missing values AFTER imputation : 0
+
+########## Notebook cell 11 ##########
+Pairs with |correlation| > 0.85 : [('Neutrophil', 'Lymphocyte', np.float64(-0.96))]
+Paper: Neutrophil-Lymphocyte = -0.96 and Haemoglobin-RBC = 0.83, and no feature was removed.
+Haemoglobin-RBC here = 0.83
+
+########## Notebook cell 12 ##########
+Rows before: 320  |  rows after outlier removal (z < 3): 310
+
+########## Notebook cell 13 ##########
+Features used (12): ['Age', 'Haemoglobin', 'ESR', 'WBC', 'Neutrophil', 'Lymphocyte', 'Monocyte', 'Eosinophil', 'Basophil', 'RBC', 'Platelets', 'Gender_Male']
+Train: (256, 12)  Test: (64, 12)
+Train class counts before SMOTE: {np.int64(0): np.int64(87), np.int64(1): np.int64(169)}
+Train class counts after  SMOTE: {np.int64(0): np.int64(169), np.int64(1): np.int64(169)}
+Test  class counts             : {np.int64(0): np.int64(22), np.int64(1): np.int64(42)}  (paper confusion matrix: 22 negative, 42 positive)
+
+########## Notebook cell 15 ##########
+Logistic Regression    acc=90.62%  precision=0.8907  recall=0.9177  macroF1=0.9000
+SVM                    acc=90.62%  precision=0.8907  recall=0.9177  macroF1=0.9000
+Naive Bayes            acc=84.38%  precision=0.8353  recall=0.8701  macroF1=0.8381
+Random Forest          acc=90.62%  precision=0.8929  recall=0.9286  macroF1=0.9015
+AdaBoost               acc=90.62%  precision=0.8929  recall=0.9286  macroF1=0.9015
+XGBoost                acc=92.19%  precision=0.9074  recall=0.9405  macroF1=0.9173
+MLP                    acc=87.50%  precision=0.8583  recall=0.8831  macroF1=0.8667
+LightGBM               acc=89.06%  precision=0.8793  recall=0.9167  macroF1=0.8859
+Stacking Classifier    acc=85.94%  precision=0.8415  recall=0.8604  macroF1=0.8487
+ML models done in 5 s
+
+Note: Basophil is non-zero in only 2 of 320 patients; per class: {'Negative': 1, 'Positive': 1}
+The default Naive Bayes (var_smoothing=1e-9) then gets a near-zero variance for the Negative class and fails: accuracy = 39.06%.
+With var_smoothing=0.1 it works normally, so this notebook uses 0.1.
+
+########## Notebook cell 17 ##########
+==========================================================================================
+Training ANN  (50 epochs)
+==========================================================================================
+Epoch 1/50
+11/11 - 2s - 174ms/step - accuracy: 0.7071 - loss: 0.6279 - val_accuracy: 0.8281 - val_loss: 0.5092
+Epoch 2/50
+11/11 - 0s - 15ms/step - accuracy: 0.8432 - loss: 0.5060 - val_accuracy: 0.8438 - val_loss: 0.4597
+Epoch 3/50
+11/11 - 0s - 12ms/step - accuracy: 0.8580 - loss: 0.4203 - val_accuracy: 0.8750 - val_loss: 0.4596
+Epoch 4/50
+11/11 - 0s - 15ms/step - accuracy: 0.8580 - loss: 0.3530 - val_accuracy: 0.8906 - val_loss: 0.4716
+Epoch 5/50
+11/11 - 0s - 28ms/step - accuracy: 0.8905 - loss: 0.3015 - val_accuracy: 0.8750 - val_loss: 0.4999
+Epoch 6/50
+11/11 - 0s - 27ms/step - accuracy: 0.8905 - loss: 0.2646 - val_accuracy: 0.8750 - val_loss: 0.5271
+Epoch 7/50
+11/11 - 0s - 28ms/step - accuracy: 0.9053 - loss: 0.2390 - val_accuracy: 0.8906 - val_loss: 0.5497
+Epoch 8/50
+11/11 - 0s - 28ms/step - accuracy: 0.9083 - loss: 0.2208 - val_accuracy: 0.8906 - val_loss: 0.5691
+Epoch 9/50
+11/11 - 0s - 10ms/step - accuracy: 0.9053 - loss: 0.2075 - val_accuracy: 0.8906 - val_loss: 0.5842
+Epoch 10/50
+11/11 - 0s - 8ms/step - accuracy: 0.9142 - loss: 0.1971 - val_accuracy: 0.8906 - val_loss: 0.5975
+Epoch 11/50
+11/11 - 0s - 8ms/step - accuracy: 0.9231 - loss: 0.1885 - val_accuracy: 0.8906 - val_loss: 0.6095
+Epoch 12/50
+11/11 - 0s - 10ms/step - accuracy: 0.9290 - loss: 0.1810 - val_accuracy: 0.8906 - val_loss: 0.6218
+Epoch 13/50
+11/11 - 0s - 9ms/step - accuracy: 0.9349 - loss: 0.1743 - val_accuracy: 0.8906 - val_loss: 0.6372
+Epoch 14/50
+11/11 - 0s - 8ms/step - accuracy: 0.9408 - loss: 0.1682 - val_accuracy: 0.8906 - val_loss: 0.6551
+Epoch 15/50
+11/11 - 0s - 9ms/step - accuracy: 0.9438 - loss: 0.1627 - val_accuracy: 0.8906 - val_loss: 0.6738
+Epoch 16/50
+11/11 - 0s - 9ms/step - accuracy: 0.9438 - loss: 0.1575 - val_accuracy: 0.8906 - val_loss: 0.6931
+Epoch 17/50
+11/11 - 0s - 9ms/step - accuracy: 0.9438 - loss: 0.1527 - val_accuracy: 0.8906 - val_loss: 0.7116
+Epoch 18/50
+11/11 - 0s - 9ms/step - accuracy: 0.9438 - loss: 0.1481 - val_accuracy: 0.8906 - val_loss: 0.7303
+Epoch 19/50
+11/11 - 0s - 13ms/step - accuracy: 0.9438 - loss: 0.1437 - val_accuracy: 0.9062 - val_loss: 0.7504
+Epoch 20/50
+11/11 - 0s - 9ms/step - accuracy: 0.9497 - loss: 0.1394 - val_accuracy: 0.9219 - val_loss: 0.7694
+Epoch 21/50
+11/11 - 0s - 8ms/step - accuracy: 0.9497 - loss: 0.1354 - val_accuracy: 0.9219 - val_loss: 0.7902
+Epoch 22/50
+11/11 - 0s - 10ms/step - accuracy: 0.9527 - loss: 0.1315 - val_accuracy: 0.9219 - val_loss: 0.8121
+Epoch 23/50
+11/11 - 0s - 8ms/step - accuracy: 0.9527 - loss: 0.1277 - val_accuracy: 0.9062 - val_loss: 0.8323
+Epoch 24/50
+11/11 - 0s - 9ms/step - accuracy: 0.9586 - loss: 0.1244 - val_accuracy: 0.9062 - val_loss: 0.8531
+Epoch 25/50
+11/11 - 0s - 8ms/step - accuracy: 0.9586 - loss: 0.1208 - val_accuracy: 0.9062 - val_loss: 0.8755
+Epoch 26/50
+11/11 - 0s - 8ms/step - accuracy: 0.9586 - loss: 0.1176 - val_accuracy: 0.9062 - val_loss: 0.8966
+Epoch 27/50
+11/11 - 0s - 9ms/step - accuracy: 0.9586 - loss: 0.1143 - val_accuracy: 0.9062 - val_loss: 0.9194
+Epoch 28/50
+11/11 - 0s - 8ms/step - accuracy: 0.9645 - loss: 0.1113 - val_accuracy: 0.9062 - val_loss: 0.9405
+Epoch 29/50
+11/11 - 0s - 9ms/step - accuracy: 0.9675 - loss: 0.1082 - val_accuracy: 0.9062 - val_loss: 0.9619
+Epoch 30/50
+11/11 - 0s - 9ms/step - accuracy: 0.9704 - loss: 0.1053 - val_accuracy: 0.9062 - val_loss: 0.9844
+Epoch 31/50
+11/11 - 0s - 9ms/step - accuracy: 0.9704 - loss: 0.1024 - val_accuracy: 0.9062 - val_loss: 1.0110
+Epoch 32/50
+11/11 - 0s - 10ms/step - accuracy: 0.9704 - loss: 0.0996 - val_accuracy: 0.9062 - val_loss: 1.0339
+Epoch 33/50
+11/11 - 0s - 9ms/step - accuracy: 0.9704 - loss: 0.0968 - val_accuracy: 0.9062 - val_loss: 1.0582
+Epoch 34/50
+11/11 - 0s - 8ms/step - accuracy: 0.9704 - loss: 0.0940 - val_accuracy: 0.9062 - val_loss: 1.0823
+Epoch 35/50
+11/11 - 0s - 8ms/step - accuracy: 0.9734 - loss: 0.0915 - val_accuracy: 0.8906 - val_loss: 1.1111
+Epoch 36/50
+11/11 - 0s - 9ms/step - accuracy: 0.9734 - loss: 0.0889 - val_accuracy: 0.8906 - val_loss: 1.1370
+Epoch 37/50
+11/11 - 0s - 9ms/step - accuracy: 0.9734 - loss: 0.0864 - val_accuracy: 0.8750 - val_loss: 1.1592
+Epoch 38/50
+11/11 - 0s - 9ms/step - accuracy: 0.9734 - loss: 0.0839 - val_accuracy: 0.8750 - val_loss: 1.1873
+Epoch 39/50
+11/11 - 0s - 9ms/step - accuracy: 0.9734 - loss: 0.0816 - val_accuracy: 0.8750 - val_loss: 1.2167
+Epoch 40/50
+11/11 - 0s - 9ms/step - accuracy: 0.9734 - loss: 0.0790 - val_accuracy: 0.8750 - val_loss: 1.2424
+Epoch 41/50
+11/11 - 0s - 9ms/step - accuracy: 0.9763 - loss: 0.0768 - val_accuracy: 0.8750 - val_loss: 1.2717
+Epoch 42/50
+11/11 - 0s - 9ms/step - accuracy: 0.9763 - loss: 0.0744 - val_accuracy: 0.8750 - val_loss: 1.2993
+Epoch 43/50
+11/11 - 0s - 10ms/step - accuracy: 0.9763 - loss: 0.0721 - val_accuracy: 0.8750 - val_loss: 1.3270
+Epoch 44/50
+11/11 - 0s - 12ms/step - accuracy: 0.9763 - loss: 0.0698 - val_accuracy: 0.8750 - val_loss: 1.3582
+Epoch 45/50
+11/11 - 0s - 9ms/step - accuracy: 0.9793 - loss: 0.0676 - val_accuracy: 0.8750 - val_loss: 1.3878
+Epoch 46/50
+11/11 - 0s - 8ms/step - accuracy: 0.9852 - loss: 0.0654 - val_accuracy: 0.8750 - val_loss: 1.4173
+Epoch 47/50
+11/11 - 0s - 9ms/step - accuracy: 0.9852 - loss: 0.0632 - val_accuracy: 0.8750 - val_loss: 1.4479
+Epoch 48/50
+11/11 - 0s - 9ms/step - accuracy: 0.9852 - loss: 0.0612 - val_accuracy: 0.8750 - val_loss: 1.4811
+Epoch 49/50
+11/11 - 0s - 9ms/step - accuracy: 0.9882 - loss: 0.0591 - val_accuracy: 0.8750 - val_loss: 1.5162
+Epoch 50/50
+11/11 - 0s - 9ms/step - accuracy: 0.9882 - loss: 0.0571 - val_accuracy: 0.8750 - val_loss: 1.5406
+--> ANN: test accuracy = 87.50%  precision=0.8583  recall=0.8723  macroF1=0.8643
+
+==========================================================================================
+Training CNN  (50 epochs)
+==========================================================================================
+Epoch 1/50
+11/11 - 1s - 122ms/step - accuracy: 0.6834 - loss: 0.6346 - val_accuracy: 0.8125 - val_loss: 0.6396
+Epoch 2/50
+11/11 - 0s - 10ms/step - accuracy: 0.8166 - loss: 0.5295 - val_accuracy: 0.8125 - val_loss: 0.6253
+Epoch 3/50
+11/11 - 0s - 10ms/step - accuracy: 0.8373 - loss: 0.4641 - val_accuracy: 0.8281 - val_loss: 0.6028
+Epoch 4/50
+11/11 - 0s - 9ms/step - accuracy: 0.8521 - loss: 0.4087 - val_accuracy: 0.8281 - val_loss: 0.6127
+Epoch 5/50
+11/11 - 0s - 10ms/step - accuracy: 0.8639 - loss: 0.3659 - val_accuracy: 0.8594 - val_loss: 0.6610
+Epoch 6/50
+11/11 - 0s - 10ms/step - accuracy: 0.8787 - loss: 0.3310 - val_accuracy: 0.8438 - val_loss: 0.7381
+Epoch 7/50
+11/11 - 0s - 9ms/step - accuracy: 0.8964 - loss: 0.3055 - val_accuracy: 0.8438 - val_loss: 0.8313
+Epoch 8/50
+11/11 - 0s - 14ms/step - accuracy: 0.8994 - loss: 0.2851 - val_accuracy: 0.8594 - val_loss: 0.9291
+Epoch 9/50
+11/11 - 0s - 10ms/step - accuracy: 0.9024 - loss: 0.2697 - val_accuracy: 0.8750 - val_loss: 1.0178
+Epoch 10/50
+11/11 - 0s - 10ms/step - accuracy: 0.9024 - loss: 0.2569 - val_accuracy: 0.8750 - val_loss: 1.1025
+Epoch 11/50
+11/11 - 0s - 10ms/step - accuracy: 0.9024 - loss: 0.2465 - val_accuracy: 0.8750 - val_loss: 1.1827
+Epoch 12/50
+11/11 - 0s - 10ms/step - accuracy: 0.9053 - loss: 0.2373 - val_accuracy: 0.8750 - val_loss: 1.2550
+Epoch 13/50
+11/11 - 0s - 10ms/step - accuracy: 0.9053 - loss: 0.2296 - val_accuracy: 0.8750 - val_loss: 1.3204
+Epoch 14/50
+11/11 - 0s - 10ms/step - accuracy: 0.9053 - loss: 0.2229 - val_accuracy: 0.8750 - val_loss: 1.3769
+Epoch 15/50
+11/11 - 0s - 10ms/step - accuracy: 0.9083 - loss: 0.2165 - val_accuracy: 0.8750 - val_loss: 1.4333
+Epoch 16/50
+11/11 - 0s - 10ms/step - accuracy: 0.9112 - loss: 0.2110 - val_accuracy: 0.8750 - val_loss: 1.4892
+Epoch 17/50
+11/11 - 0s - 11ms/step - accuracy: 0.9142 - loss: 0.2061 - val_accuracy: 0.8750 - val_loss: 1.5498
+Epoch 18/50
+11/11 - 0s - 10ms/step - accuracy: 0.9172 - loss: 0.2012 - val_accuracy: 0.8750 - val_loss: 1.6019
+Epoch 19/50
+11/11 - 0s - 10ms/step - accuracy: 0.9172 - loss: 0.1970 - val_accuracy: 0.8750 - val_loss: 1.6426
+Epoch 20/50
+11/11 - 0s - 10ms/step - accuracy: 0.9142 - loss: 0.1928 - val_accuracy: 0.8750 - val_loss: 1.6915
+Epoch 21/50
+11/11 - 0s - 10ms/step - accuracy: 0.9172 - loss: 0.1889 - val_accuracy: 0.8750 - val_loss: 1.7374
+Epoch 22/50
+11/11 - 0s - 10ms/step - accuracy: 0.9290 - loss: 0.1848 - val_accuracy: 0.8750 - val_loss: 1.7807
+Epoch 23/50
+11/11 - 0s - 10ms/step - accuracy: 0.9290 - loss: 0.1816 - val_accuracy: 0.8750 - val_loss: 1.8197
+Epoch 24/50
+11/11 - 0s - 10ms/step - accuracy: 0.9320 - loss: 0.1778 - val_accuracy: 0.8750 - val_loss: 1.8585
+Epoch 25/50
+11/11 - 0s - 10ms/step - accuracy: 0.9379 - loss: 0.1744 - val_accuracy: 0.8750 - val_loss: 1.8979
+Epoch 26/50
+11/11 - 0s - 10ms/step - accuracy: 0.9379 - loss: 0.1710 - val_accuracy: 0.8750 - val_loss: 1.9364
+Epoch 27/50
+11/11 - 0s - 10ms/step - accuracy: 0.9379 - loss: 0.1680 - val_accuracy: 0.8750 - val_loss: 1.9777
+Epoch 28/50
+11/11 - 0s - 12ms/step - accuracy: 0.9438 - loss: 0.1647 - val_accuracy: 0.8750 - val_loss: 2.0029
+Epoch 29/50
+11/11 - 0s - 9ms/step - accuracy: 0.9408 - loss: 0.1619 - val_accuracy: 0.8750 - val_loss: 2.0393
+Epoch 30/50
+11/11 - 0s - 9ms/step - accuracy: 0.9497 - loss: 0.1585 - val_accuracy: 0.8594 - val_loss: 2.0827
+Epoch 31/50
+11/11 - 0s - 9ms/step - accuracy: 0.9497 - loss: 0.1559 - val_accuracy: 0.8594 - val_loss: 2.1021
+Epoch 32/50
+11/11 - 0s - 9ms/step - accuracy: 0.9497 - loss: 0.1527 - val_accuracy: 0.8594 - val_loss: 2.1333
+Epoch 33/50
+11/11 - 0s - 10ms/step - accuracy: 0.9497 - loss: 0.1497 - val_accuracy: 0.8594 - val_loss: 2.1657
+Epoch 34/50
+11/11 - 0s - 10ms/step - accuracy: 0.9497 - loss: 0.1473 - val_accuracy: 0.8594 - val_loss: 2.1837
+Epoch 35/50
+11/11 - 0s - 10ms/step - accuracy: 0.9497 - loss: 0.1444 - val_accuracy: 0.8594 - val_loss: 2.2162
+Epoch 36/50
+11/11 - 0s - 12ms/step - accuracy: 0.9527 - loss: 0.1417 - val_accuracy: 0.8594 - val_loss: 2.2464
+Epoch 37/50
+11/11 - 0s - 10ms/step - accuracy: 0.9527 - loss: 0.1393 - val_accuracy: 0.8594 - val_loss: 2.2780
+Epoch 38/50
+11/11 - 0s - 9ms/step - accuracy: 0.9527 - loss: 0.1364 - val_accuracy: 0.8750 - val_loss: 2.3036
+Epoch 39/50
+11/11 - 0s - 11ms/step - accuracy: 0.9556 - loss: 0.1341 - val_accuracy: 0.8750 - val_loss: 2.3303
+Epoch 40/50
+11/11 - 0s - 18ms/step - accuracy: 0.9556 - loss: 0.1316 - val_accuracy: 0.8750 - val_loss: 2.3571
+Epoch 41/50
+11/11 - 0s - 14ms/step - accuracy: 0.9615 - loss: 0.1288 - val_accuracy: 0.8594 - val_loss: 2.3839
+Epoch 42/50
+11/11 - 0s - 17ms/step - accuracy: 0.9645 - loss: 0.1264 - val_accuracy: 0.8594 - val_loss: 2.4072
+Epoch 43/50
+11/11 - 0s - 19ms/step - accuracy: 0.9645 - loss: 0.1243 - val_accuracy: 0.8594 - val_loss: 2.4344
+Epoch 44/50
+11/11 - 0s - 17ms/step - accuracy: 0.9675 - loss: 0.1215 - val_accuracy: 0.8594 - val_loss: 2.4643
+Epoch 45/50
+11/11 - 0s - 16ms/step - accuracy: 0.9704 - loss: 0.1195 - val_accuracy: 0.8438 - val_loss: 2.4864
+Epoch 46/50
+11/11 - 0s - 13ms/step - accuracy: 0.9734 - loss: 0.1172 - val_accuracy: 0.8438 - val_loss: 2.5183
+Epoch 47/50
+11/11 - 0s - 13ms/step - accuracy: 0.9763 - loss: 0.1153 - val_accuracy: 0.8438 - val_loss: 2.5494
+Epoch 48/50
+11/11 - 0s - 17ms/step - accuracy: 0.9763 - loss: 0.1128 - val_accuracy: 0.8438 - val_loss: 2.5815
+Epoch 49/50
+11/11 - 0s - 18ms/step - accuracy: 0.9763 - loss: 0.1106 - val_accuracy: 0.8438 - val_loss: 2.6160
+Epoch 50/50
+11/11 - 0s - 17ms/step - accuracy: 0.9763 - loss: 0.1092 - val_accuracy: 0.8438 - val_loss: 2.6460
+--> CNN: test accuracy = 84.38%  precision=0.8294  recall=0.8593  macroF1=0.8359
+
+==========================================================================================
+Training GRU  (50 epochs)
+==========================================================================================
+Epoch 1/50
+11/11 - 4s - 382ms/step - accuracy: 0.5888 - loss: 0.6822 - val_accuracy: 0.5469 - val_loss: 0.6730
+Epoch 2/50
+11/11 - 0s - 14ms/step - accuracy: 0.6243 - loss: 0.6651 - val_accuracy: 0.6406 - val_loss: 0.6504
+Epoch 3/50
+11/11 - 0s - 13ms/step - accuracy: 0.6598 - loss: 0.6431 - val_accuracy: 0.7188 - val_loss: 0.6182
+Epoch 4/50
+11/11 - 0s - 14ms/step - accuracy: 0.7456 - loss: 0.6090 - val_accuracy: 0.7969 - val_loss: 0.5698
+Epoch 5/50
+11/11 - 0s - 14ms/step - accuracy: 0.8107 - loss: 0.5593 - val_accuracy: 0.8125 - val_loss: 0.5062
+Epoch 6/50
+11/11 - 0s - 14ms/step - accuracy: 0.8432 - loss: 0.5000 - val_accuracy: 0.8281 - val_loss: 0.4375
+Epoch 7/50
+11/11 - 0s - 14ms/step - accuracy: 0.8343 - loss: 0.4416 - val_accuracy: 0.8594 - val_loss: 0.3647
+Epoch 8/50
+11/11 - 0s - 15ms/step - accuracy: 0.8669 - loss: 0.3823 - val_accuracy: 0.9062 - val_loss: 0.2914
+Epoch 9/50
+11/11 - 0s - 14ms/step - accuracy: 0.8698 - loss: 0.3268 - val_accuracy: 0.9375 - val_loss: 0.2349
+Epoch 10/50
+11/11 - 0s - 14ms/step - accuracy: 0.8639 - loss: 0.2987 - val_accuracy: 0.9375 - val_loss: 0.2103
+Epoch 11/50
+11/11 - 0s - 14ms/step - accuracy: 0.8787 - loss: 0.2779 - val_accuracy: 0.9375 - val_loss: 0.2017
+Epoch 12/50
+11/11 - 0s - 15ms/step - accuracy: 0.8817 - loss: 0.2634 - val_accuracy: 0.9375 - val_loss: 0.1841
+Epoch 13/50
+11/11 - 0s - 15ms/step - accuracy: 0.8905 - loss: 0.2533 - val_accuracy: 0.9219 - val_loss: 0.1763
+Epoch 14/50
+11/11 - 0s - 33ms/step - accuracy: 0.8935 - loss: 0.2446 - val_accuracy: 0.9062 - val_loss: 0.1782
+Epoch 15/50
+11/11 - 0s - 23ms/step - accuracy: 0.8964 - loss: 0.2380 - val_accuracy: 0.9062 - val_loss: 0.1804
+Epoch 16/50
+11/11 - 0s - 27ms/step - accuracy: 0.8935 - loss: 0.2342 - val_accuracy: 0.9062 - val_loss: 0.1844
+Epoch 17/50
+11/11 - 0s - 29ms/step - accuracy: 0.8964 - loss: 0.2311 - val_accuracy: 0.9062 - val_loss: 0.1856
+Epoch 18/50
+11/11 - 0s - 14ms/step - accuracy: 0.8964 - loss: 0.2286 - val_accuracy: 0.9219 - val_loss: 0.1858
+Epoch 19/50
+11/11 - 0s - 14ms/step - accuracy: 0.8964 - loss: 0.2263 - val_accuracy: 0.9219 - val_loss: 0.1868
+Epoch 20/50
+11/11 - 0s - 15ms/step - accuracy: 0.8935 - loss: 0.2243 - val_accuracy: 0.9219 - val_loss: 0.1877
+Epoch 21/50
+11/11 - 0s - 14ms/step - accuracy: 0.8935 - loss: 0.2225 - val_accuracy: 0.9219 - val_loss: 0.1886
+Epoch 22/50
+11/11 - 0s - 14ms/step - accuracy: 0.8935 - loss: 0.2208 - val_accuracy: 0.9219 - val_loss: 0.1895
+Epoch 23/50
+11/11 - 0s - 14ms/step - accuracy: 0.8935 - loss: 0.2190 - val_accuracy: 0.9219 - val_loss: 0.1902
+Epoch 24/50
+11/11 - 0s - 16ms/step - accuracy: 0.8935 - loss: 0.2173 - val_accuracy: 0.9219 - val_loss: 0.1909
+Epoch 25/50
+11/11 - 0s - 14ms/step - accuracy: 0.8905 - loss: 0.2155 - val_accuracy: 0.9219 - val_loss: 0.1915
+Epoch 26/50
+11/11 - 0s - 14ms/step - accuracy: 0.8905 - loss: 0.2135 - val_accuracy: 0.9219 - val_loss: 0.1919
+Epoch 27/50
+11/11 - 0s - 14ms/step - accuracy: 0.8905 - loss: 0.2113 - val_accuracy: 0.9219 - val_loss: 0.1924
+Epoch 28/50
+11/11 - 0s - 14ms/step - accuracy: 0.8935 - loss: 0.2089 - val_accuracy: 0.9375 - val_loss: 0.1928
+Epoch 29/50
+11/11 - 0s - 14ms/step - accuracy: 0.8964 - loss: 0.2061 - val_accuracy: 0.9375 - val_loss: 0.1931
+Epoch 30/50
+11/11 - 0s - 16ms/step - accuracy: 0.9053 - loss: 0.2030 - val_accuracy: 0.9375 - val_loss: 0.1934
+Epoch 31/50
+11/11 - 0s - 15ms/step - accuracy: 0.9083 - loss: 0.1994 - val_accuracy: 0.9375 - val_loss: 0.1937
+Epoch 32/50
+11/11 - 0s - 14ms/step - accuracy: 0.9142 - loss: 0.1955 - val_accuracy: 0.9375 - val_loss: 0.1942
+Epoch 33/50
+11/11 - 0s - 14ms/step - accuracy: 0.9260 - loss: 0.1913 - val_accuracy: 0.9375 - val_loss: 0.1951
+Epoch 34/50
+11/11 - 0s - 14ms/step - accuracy: 0.9290 - loss: 0.1870 - val_accuracy: 0.9219 - val_loss: 0.1964
+Epoch 35/50
+11/11 - 0s - 15ms/step - accuracy: 0.9260 - loss: 0.1826 - val_accuracy: 0.9219 - val_loss: 0.1985
+Epoch 36/50
+11/11 - 0s - 15ms/step - accuracy: 0.9231 - loss: 0.1783 - val_accuracy: 0.9219 - val_loss: 0.2015
+Epoch 37/50
+11/11 - 0s - 28ms/step - accuracy: 0.9260 - loss: 0.1739 - val_accuracy: 0.9219 - val_loss: 0.2052
+Epoch 38/50
+11/11 - 0s - 25ms/step - accuracy: 0.9231 - loss: 0.1696 - val_accuracy: 0.9219 - val_loss: 0.2090
+Epoch 39/50
+11/11 - 0s - 28ms/step - accuracy: 0.9290 - loss: 0.1654 - val_accuracy: 0.9219 - val_loss: 0.2123
+Epoch 40/50
+11/11 - 0s - 25ms/step - accuracy: 0.9290 - loss: 0.1612 - val_accuracy: 0.9219 - val_loss: 0.2149
+Epoch 41/50
+11/11 - 0s - 25ms/step - accuracy: 0.9349 - loss: 0.1570 - val_accuracy: 0.9219 - val_loss: 0.2167
+Epoch 42/50
+11/11 - 0s - 22ms/step - accuracy: 0.9349 - loss: 0.1528 - val_accuracy: 0.9219 - val_loss: 0.2180
+Epoch 43/50
+11/11 - 0s - 31ms/step - accuracy: 0.9438 - loss: 0.1486 - val_accuracy: 0.9375 - val_loss: 0.2191
+Epoch 44/50
+11/11 - 0s - 25ms/step - accuracy: 0.9467 - loss: 0.1443 - val_accuracy: 0.9375 - val_loss: 0.2201
+Epoch 45/50
+11/11 - 0s - 24ms/step - accuracy: 0.9497 - loss: 0.1399 - val_accuracy: 0.9375 - val_loss: 0.2212
+Epoch 46/50
+11/11 - 0s - 26ms/step - accuracy: 0.9556 - loss: 0.1353 - val_accuracy: 0.9375 - val_loss: 0.2223
+Epoch 47/50
+11/11 - 0s - 17ms/step - accuracy: 0.9645 - loss: 0.1303 - val_accuracy: 0.9219 - val_loss: 0.2234
+Epoch 48/50
+11/11 - 0s - 15ms/step - accuracy: 0.9645 - loss: 0.1247 - val_accuracy: 0.9219 - val_loss: 0.2246
+Epoch 49/50
+11/11 - 0s - 14ms/step - accuracy: 0.9675 - loss: 0.1186 - val_accuracy: 0.9062 - val_loss: 0.2259
+Epoch 50/50
+11/11 - 0s - 14ms/step - accuracy: 0.9734 - loss: 0.1123 - val_accuracy: 0.9062 - val_loss: 0.2274
+--> GRU: test accuracy = 90.62%  precision=0.8907  recall=0.9177  macroF1=0.9000
+
+==========================================================================================
+Training Bi-LSTM  (50 epochs)
+==========================================================================================
+Epoch 1/50
+11/11 - 3s - 276ms/step - accuracy: 0.5266 - loss: 0.6897 - val_accuracy: 0.4219 - val_loss: 0.6911
+Epoch 2/50
+11/11 - 0s - 15ms/step - accuracy: 0.5355 - loss: 0.6834 - val_accuracy: 0.4062 - val_loss: 0.6845
+Epoch 3/50
+11/11 - 0s - 15ms/step - accuracy: 0.5325 - loss: 0.6777 - val_accuracy: 0.4844 - val_loss: 0.6776
+Epoch 4/50
+11/11 - 0s - 17ms/step - accuracy: 0.5562 - loss: 0.6704 - val_accuracy: 0.5938 - val_loss: 0.6691
+Epoch 5/50
+11/11 - 0s - 15ms/step - accuracy: 0.6036 - loss: 0.6594 - val_accuracy: 0.6250 - val_loss: 0.6543
+Epoch 6/50
+11/11 - 0s - 15ms/step - accuracy: 0.6893 - loss: 0.6410 - val_accuracy: 0.6562 - val_loss: 0.6230
+Epoch 7/50
+11/11 - 0s - 15ms/step - accuracy: 0.7337 - loss: 0.6090 - val_accuracy: 0.7500 - val_loss: 0.5622
+Epoch 8/50
+11/11 - 0s - 15ms/step - accuracy: 0.7456 - loss: 0.5617 - val_accuracy: 0.7812 - val_loss: 0.4873
+Epoch 9/50
+11/11 - 0s - 15ms/step - accuracy: 0.7367 - loss: 0.5125 - val_accuracy: 0.7812 - val_loss: 0.4511
+Epoch 10/50
+11/11 - 0s - 17ms/step - accuracy: 0.7633 - loss: 0.4725 - val_accuracy: 0.7812 - val_loss: 0.4495
+Epoch 11/50
+11/11 - 0s - 15ms/step - accuracy: 0.7870 - loss: 0.4466 - val_accuracy: 0.8125 - val_loss: 0.4276
+Epoch 12/50
+11/11 - 0s - 14ms/step - accuracy: 0.7929 - loss: 0.4278 - val_accuracy: 0.8594 - val_loss: 0.4189
+Epoch 13/50
+11/11 - 0s - 15ms/step - accuracy: 0.8047 - loss: 0.4127 - val_accuracy: 0.8594 - val_loss: 0.4040
+Epoch 14/50
+11/11 - 0s - 15ms/step - accuracy: 0.8166 - loss: 0.3990 - val_accuracy: 0.8594 - val_loss: 0.3926
+Epoch 15/50
+11/11 - 0s - 15ms/step - accuracy: 0.8343 - loss: 0.3858 - val_accuracy: 0.8750 - val_loss: 0.3829
+Epoch 16/50
+11/11 - 0s - 17ms/step - accuracy: 0.8462 - loss: 0.3716 - val_accuracy: 0.8594 - val_loss: 0.3723
+Epoch 17/50
+11/11 - 0s - 15ms/step - accuracy: 0.8521 - loss: 0.3562 - val_accuracy: 0.8594 - val_loss: 0.3572
+Epoch 18/50
+11/11 - 0s - 15ms/step - accuracy: 0.8639 - loss: 0.3392 - val_accuracy: 0.8750 - val_loss: 0.3409
+Epoch 19/50
+11/11 - 0s - 15ms/step - accuracy: 0.8817 - loss: 0.3206 - val_accuracy: 0.8594 - val_loss: 0.3213
+Epoch 20/50
+11/11 - 0s - 16ms/step - accuracy: 0.8817 - loss: 0.3014 - val_accuracy: 0.8594 - val_loss: 0.3005
+Epoch 21/50
+11/11 - 0s - 15ms/step - accuracy: 0.8905 - loss: 0.2838 - val_accuracy: 0.8594 - val_loss: 0.2817
+Epoch 22/50
+11/11 - 0s - 17ms/step - accuracy: 0.8994 - loss: 0.2696 - val_accuracy: 0.8594 - val_loss: 0.2671
+Epoch 23/50
+11/11 - 0s - 15ms/step - accuracy: 0.9053 - loss: 0.2587 - val_accuracy: 0.8594 - val_loss: 0.2569
+Epoch 24/50
+11/11 - 0s - 15ms/step - accuracy: 0.9053 - loss: 0.2499 - val_accuracy: 0.8750 - val_loss: 0.2503
+Epoch 25/50
+11/11 - 0s - 16ms/step - accuracy: 0.9142 - loss: 0.2422 - val_accuracy: 0.8906 - val_loss: 0.2456
+Epoch 26/50
+11/11 - 0s - 26ms/step - accuracy: 0.9201 - loss: 0.2351 - val_accuracy: 0.8906 - val_loss: 0.2418
+Epoch 27/50
+11/11 - 0s - 17ms/step - accuracy: 0.9201 - loss: 0.2285 - val_accuracy: 0.8906 - val_loss: 0.2385
+Epoch 28/50
+11/11 - 0s - 15ms/step - accuracy: 0.9231 - loss: 0.2222 - val_accuracy: 0.8906 - val_loss: 0.2356
+Epoch 29/50
+11/11 - 0s - 16ms/step - accuracy: 0.9231 - loss: 0.2162 - val_accuracy: 0.8906 - val_loss: 0.2333
+Epoch 30/50
+11/11 - 0s - 16ms/step - accuracy: 0.9231 - loss: 0.2104 - val_accuracy: 0.8906 - val_loss: 0.2315
+Epoch 31/50
+11/11 - 0s - 15ms/step - accuracy: 0.9231 - loss: 0.2047 - val_accuracy: 0.8906 - val_loss: 0.2301
+Epoch 32/50
+11/11 - 0s - 15ms/step - accuracy: 0.9260 - loss: 0.1991 - val_accuracy: 0.8906 - val_loss: 0.2294
+Epoch 33/50
+11/11 - 0s - 17ms/step - accuracy: 0.9260 - loss: 0.1937 - val_accuracy: 0.8906 - val_loss: 0.2295
+Epoch 34/50
+11/11 - 0s - 27ms/step - accuracy: 0.9260 - loss: 0.1883 - val_accuracy: 0.8906 - val_loss: 0.2302
+Epoch 35/50
+11/11 - 0s - 25ms/step - accuracy: 0.9290 - loss: 0.1830 - val_accuracy: 0.8750 - val_loss: 0.2312
+Epoch 36/50
+11/11 - 0s - 29ms/step - accuracy: 0.9290 - loss: 0.1779 - val_accuracy: 0.8750 - val_loss: 0.2323
+Epoch 37/50
+11/11 - 1s - 55ms/step - accuracy: 0.9260 - loss: 0.1730 - val_accuracy: 0.8750 - val_loss: 0.2339
+Epoch 38/50
+11/11 - 0s - 28ms/step - accuracy: 0.9349 - loss: 0.1683 - val_accuracy: 0.8750 - val_loss: 0.2359
+Epoch 39/50
+11/11 - 1s - 58ms/step - accuracy: 0.9467 - loss: 0.1638 - val_accuracy: 0.8750 - val_loss: 0.2388
+Epoch 40/50
+11/11 - 0s - 28ms/step - accuracy: 0.9527 - loss: 0.1598 - val_accuracy: 0.8750 - val_loss: 0.2429
+Epoch 41/50
+11/11 - 0s - 31ms/step - accuracy: 0.9527 - loss: 0.1565 - val_accuracy: 0.8750 - val_loss: 0.2479
+Epoch 42/50
+11/11 - 0s - 18ms/step - accuracy: 0.9438 - loss: 0.1549 - val_accuracy: 0.8750 - val_loss: 0.2525
+Epoch 43/50
+11/11 - 0s - 17ms/step - accuracy: 0.9497 - loss: 0.1552 - val_accuracy: 0.8594 - val_loss: 0.2534
+Epoch 44/50
+11/11 - 0s - 16ms/step - accuracy: 0.9556 - loss: 0.1516 - val_accuracy: 0.8594 - val_loss: 0.2477
+Epoch 45/50
+11/11 - 0s - 17ms/step - accuracy: 0.9556 - loss: 0.1431 - val_accuracy: 0.8750 - val_loss: 0.2442
+Epoch 46/50
+11/11 - 0s - 17ms/step - accuracy: 0.9615 - loss: 0.1375 - val_accuracy: 0.8594 - val_loss: 0.2483
+Epoch 47/50
+11/11 - 0s - 18ms/step - accuracy: 0.9556 - loss: 0.1336 - val_accuracy: 0.8750 - val_loss: 0.2457
+Epoch 48/50
+11/11 - 0s - 16ms/step - accuracy: 0.9586 - loss: 0.1304 - val_accuracy: 0.8906 - val_loss: 0.2472
+Epoch 49/50
+11/11 - 0s - 16ms/step - accuracy: 0.9586 - loss: 0.1262 - val_accuracy: 0.8750 - val_loss: 0.2576
+Epoch 50/50
+11/11 - 0s - 15ms/step - accuracy: 0.9615 - loss: 0.1220 - val_accuracy: 0.8750 - val_loss: 0.2683
+--> Bi-LSTM: test accuracy = 87.50%  precision=0.8615  recall=0.8615  macroF1=0.8615
+
+
+########## Notebook cell 19 ##########
+==========================================================================================
+Training TabTransformer  (50 epochs)
+==========================================================================================
+Epoch 1/50
+43/43 - 8s - 182ms/step - accuracy: 0.6154 - loss: 0.6743 - val_accuracy: 0.7500 - val_loss: 0.5185
+Epoch 2/50
+43/43 - 0s - 11ms/step - accuracy: 0.6982 - loss: 0.5610 - val_accuracy: 0.7969 - val_loss: 0.4352
+Epoch 3/50
+43/43 - 0s - 6ms/step - accuracy: 0.7870 - loss: 0.4645 - val_accuracy: 0.8438 - val_loss: 0.3925
+Epoch 4/50
+43/43 - 0s - 7ms/step - accuracy: 0.7959 - loss: 0.4408 - val_accuracy: 0.8438 - val_loss: 0.3708
+Epoch 5/50
+43/43 - 0s - 7ms/step - accuracy: 0.8136 - loss: 0.4234 - val_accuracy: 0.8281 - val_loss: 0.3600
+Epoch 6/50
+43/43 - 0s - 7ms/step - accuracy: 0.8284 - loss: 0.3932 - val_accuracy: 0.8281 - val_loss: 0.3564
+Epoch 7/50
+43/43 - 0s - 7ms/step - accuracy: 0.8550 - loss: 0.3664 - val_accuracy: 0.8281 - val_loss: 0.3512
+Epoch 8/50
+43/43 - 0s - 7ms/step - accuracy: 0.8669 - loss: 0.3288 - val_accuracy: 0.8438 - val_loss: 0.3384
+Epoch 9/50
+43/43 - 0s - 6ms/step - accuracy: 0.8491 - loss: 0.3444 - val_accuracy: 0.8594 - val_loss: 0.3342
+Epoch 10/50
+43/43 - 0s - 6ms/step - accuracy: 0.8669 - loss: 0.3232 - val_accuracy: 0.8594 - val_loss: 0.3424
+Epoch 11/50
+43/43 - 0s - 7ms/step - accuracy: 0.8846 - loss: 0.3030 - val_accuracy: 0.8594 - val_loss: 0.3328
+Epoch 12/50
+43/43 - 0s - 7ms/step - accuracy: 0.8669 - loss: 0.3050 - val_accuracy: 0.8594 - val_loss: 0.3315
+Epoch 13/50
+43/43 - 0s - 7ms/step - accuracy: 0.8817 - loss: 0.2809 - val_accuracy: 0.8750 - val_loss: 0.3217
+Epoch 14/50
+43/43 - 0s - 7ms/step - accuracy: 0.8935 - loss: 0.2601 - val_accuracy: 0.8750 - val_loss: 0.3187
+Epoch 15/50
+43/43 - 0s - 7ms/step - accuracy: 0.8817 - loss: 0.3059 - val_accuracy: 0.8750 - val_loss: 0.3043
+Epoch 16/50
+43/43 - 0s - 6ms/step - accuracy: 0.9172 - loss: 0.2409 - val_accuracy: 0.8750 - val_loss: 0.3017
+Epoch 17/50
+43/43 - 0s - 7ms/step - accuracy: 0.8905 - loss: 0.2756 - val_accuracy: 0.8906 - val_loss: 0.2968
+Epoch 18/50
+43/43 - 1s - 12ms/step - accuracy: 0.9024 - loss: 0.2450 - val_accuracy: 0.8906 - val_loss: 0.2933
+Epoch 19/50
+43/43 - 0s - 9ms/step - accuracy: 0.8964 - loss: 0.2832 - val_accuracy: 0.8750 - val_loss: 0.2925
+Epoch 20/50
+43/43 - 0s - 12ms/step - accuracy: 0.9024 - loss: 0.2563 - val_accuracy: 0.8750 - val_loss: 0.2937
+Epoch 21/50
+43/43 - 0s - 6ms/step - accuracy: 0.9320 - loss: 0.2076 - val_accuracy: 0.8594 - val_loss: 0.2892
+Epoch 22/50
+43/43 - 0s - 6ms/step - accuracy: 0.9112 - loss: 0.2267 - val_accuracy: 0.9062 - val_loss: 0.2757
+Epoch 23/50
+43/43 - 0s - 7ms/step - accuracy: 0.9112 - loss: 0.2326 - val_accuracy: 0.9062 - val_loss: 0.2698
+Epoch 24/50
+43/43 - 0s - 7ms/step - accuracy: 0.9142 - loss: 0.2201 - val_accuracy: 0.8594 - val_loss: 0.2803
+Epoch 25/50
+43/43 - 0s - 6ms/step - accuracy: 0.9201 - loss: 0.2184 - val_accuracy: 0.8906 - val_loss: 0.2705
+Epoch 26/50
+43/43 - 0s - 6ms/step - accuracy: 0.9112 - loss: 0.2156 - val_accuracy: 0.8750 - val_loss: 0.2639
+Epoch 27/50
+43/43 - 0s - 7ms/step - accuracy: 0.9053 - loss: 0.2404 - val_accuracy: 0.8906 - val_loss: 0.2439
+Epoch 28/50
+43/43 - 0s - 7ms/step - accuracy: 0.9320 - loss: 0.1837 - val_accuracy: 0.8750 - val_loss: 0.2600
+Epoch 29/50
+43/43 - 0s - 6ms/step - accuracy: 0.9290 - loss: 0.1834 - val_accuracy: 0.8906 - val_loss: 0.2593
+Epoch 30/50
+43/43 - 0s - 7ms/step - accuracy: 0.9408 - loss: 0.1724 - val_accuracy: 0.8906 - val_loss: 0.2556
+Epoch 31/50
+43/43 - 0s - 7ms/step - accuracy: 0.9349 - loss: 0.2033 - val_accuracy: 0.8906 - val_loss: 0.2488
+Epoch 32/50
+43/43 - 0s - 6ms/step - accuracy: 0.9260 - loss: 0.2048 - val_accuracy: 0.8906 - val_loss: 0.2657
+Epoch 33/50
+43/43 - 0s - 7ms/step - accuracy: 0.9172 - loss: 0.2017 - val_accuracy: 0.8906 - val_loss: 0.2535
+Epoch 34/50
+43/43 - 0s - 7ms/step - accuracy: 0.9438 - loss: 0.1608 - val_accuracy: 0.8906 - val_loss: 0.2579
+Epoch 35/50
+43/43 - 0s - 7ms/step - accuracy: 0.9408 - loss: 0.1727 - val_accuracy: 0.8906 - val_loss: 0.2666
+Epoch 36/50
+43/43 - 0s - 10ms/step - accuracy: 0.9408 - loss: 0.1585 - val_accuracy: 0.8906 - val_loss: 0.2549
+Epoch 37/50
+43/43 - 1s - 16ms/step - accuracy: 0.9527 - loss: 0.1538 - val_accuracy: 0.8906 - val_loss: 0.2527
+Epoch 38/50
+43/43 - 1s - 14ms/step - accuracy: 0.9497 - loss: 0.1538 - val_accuracy: 0.8906 - val_loss: 0.2560
+Epoch 39/50
+43/43 - 1s - 12ms/step - accuracy: 0.9438 - loss: 0.1465 - val_accuracy: 0.8906 - val_loss: 0.2716
+Epoch 40/50
+43/43 - 1s - 12ms/step - accuracy: 0.9527 - loss: 0.1437 - val_accuracy: 0.8750 - val_loss: 0.2792
+Epoch 41/50
+43/43 - 0s - 7ms/step - accuracy: 0.9438 - loss: 0.1467 - val_accuracy: 0.8906 - val_loss: 0.2916
+Epoch 42/50
+43/43 - 0s - 6ms/step - accuracy: 0.9556 - loss: 0.1300 - val_accuracy: 0.8906 - val_loss: 0.2793
+Epoch 43/50
+43/43 - 0s - 6ms/step - accuracy: 0.9467 - loss: 0.1642 - val_accuracy: 0.8906 - val_loss: 0.2735
+Epoch 44/50
+43/43 - 0s - 6ms/step - accuracy: 0.9615 - loss: 0.1421 - val_accuracy: 0.8906 - val_loss: 0.2853
+Epoch 45/50
+43/43 - 0s - 7ms/step - accuracy: 0.9793 - loss: 0.1082 - val_accuracy: 0.8906 - val_loss: 0.2962
+Epoch 46/50
+43/43 - 0s - 7ms/step - accuracy: 0.9527 - loss: 0.1518 - val_accuracy: 0.8906 - val_loss: 0.2507
+Epoch 47/50
+43/43 - 0s - 7ms/step - accuracy: 0.9615 - loss: 0.1355 - val_accuracy: 0.8906 - val_loss: 0.2749
+Epoch 48/50
+43/43 - 0s - 7ms/step - accuracy: 0.9556 - loss: 0.1338 - val_accuracy: 0.8750 - val_loss: 0.3158
+Epoch 49/50
+43/43 - 0s - 6ms/step - accuracy: 0.9675 - loss: 0.1143 - val_accuracy: 0.9062 - val_loss: 0.2763
+Epoch 50/50
+43/43 - 0s - 6ms/step - accuracy: 0.9556 - loss: 0.1249 - val_accuracy: 0.8906 - val_loss: 0.2955
+WARNING:tensorflow:5 out of the last 9 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x7dfdbdeff060> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+--> TabTransformer: test accuracy = 89.06%  precision=0.8744  recall=0.8950  macroF1=0.8823
+
+
+########## Notebook cell 21 ##########
+!! TabPFN could not run here -> ImportError cannot import name 'Optional' from 'torch.nn.modules.transformer' (/usr/local/lib/python3.13/dist-packages/torch/nn/modules/transformer.py)
+!! Using fallback model HistGradientBoosting instead. Say this in your report.
+TabPFN (fallback: HistGradientBoosting): acc=90.62%  precision=0.8929  recall=0.9286  macroF1=0.9015
+
+########## Notebook cell 22 ##########
+Running 50 TabPFN "epochs" (each epoch = refit with a new ensemble seed) ...
+Epoch 1/50 - loss: 0.0138 - accuracy: 1.0000 - val_loss: 0.2898 - val_accuracy: 0.9062
+Epoch 2/50 - loss: 0.0138 - accuracy: 1.0000 - val_loss: 0.2898 - val_accuracy: 0.9062
+Epoch 3/50 - loss: 0.0138 - accuracy: 1.0000 - val_loss: 0.2898 - val_accuracy: 0.9062
+Epoch 4/50 - loss: 0.0138 - accuracy: 1.0000 - val_loss: 0.2898 - val_accuracy: 0.9062
+Epoch 5/50 - loss: 0.0138 - accuracy: 1.0000 - val_loss: 0.2898 - val_accuracy: 0.9062
+Epoch 6/50 - loss: 0.0138 - accuracy: 1.0000 - val_loss: 0.2898 - val_accuracy: 0.9062
+Epoch 7/50 - loss: 0.0138 - accuracy: 1.0000 - val_loss: 0.2898 - val_accuracy: 0.9062
+Epoch 8/50 - loss: 0.0138 - accuracy: 1.0000 - val_loss: 0.2898 - val_accuracy: 0.9062
+Epoch 9/50 - loss: 0.0138 - accuracy: 1.0000 - val_loss: 0.2898 - val_accuracy: 0.9062
+Epoch 10/50 - loss: 0.0138 - accuracy: 1.0000 - val_loss: 0.2898 - val_accuracy: 0.9062
+Epoch 11/50 - loss: 0.0138 - accuracy: 1.0000 - val_loss: 0.2898 - val_accuracy: 0.9062
+Epoch 12/50 - loss: 0.0138 - accuracy: 1.0000 - val_loss: 0.2898 - val_accuracy: 0.9062
+Epoch 13/50 - loss: 0.0138 - accuracy: 1.0000 - val_loss: 0.2898 - val_accuracy: 0.9062
+Epoch 14/50 - loss: 0.0138 - accuracy: 1.0000 - val_loss: 0.2898 - val_accuracy: 0.9062
+Epoch 15/50 - loss: 0.0138 - accuracy: 1.0000 - val_loss: 0.2898 - val_accuracy: 0.9062
+Epoch 16/50 - loss: 0.0138 - accuracy: 1.0000 - val_loss: 0.2898 - val_accuracy: 0.9062
+Epoch 17/50 - loss: 0.0138 - accuracy: 1.0000 - val_loss: 0.2898 - val_accuracy: 0.9062
+Epoch 18/50 - loss: 0.0138 - accuracy: 1.0000 - val_loss: 0.2898 - val_accuracy: 0.9062
+Epoch 19/50 - loss: 0.0138 - accuracy: 1.0000 - val_loss: 0.2898 - val_accuracy: 0.9062
+Epoch 20/50 - loss: 0.0138 - accuracy: 1.0000 - val_loss: 0.2898 - val_accuracy: 0.9062
+Epoch 21/50 - loss: 0.0138 - accuracy: 1.0000 - val_loss: 0.2898 - val_accuracy: 0.9062
+Epoch 22/50 - loss: 0.0138 - accuracy: 1.0000 - val_loss: 0.2898 - val_accuracy: 0.9062
+Epoch 23/50 - loss: 0.0138 - accuracy: 1.0000 - val_loss: 0.2898 - val_accuracy: 0.9062
+Epoch 24/50 - loss: 0.0138 - accuracy: 1.0000 - val_loss: 0.2898 - val_accuracy: 0.9062
+Epoch 25/50 - loss: 0.0138 - accuracy: 1.0000 - val_loss: 0.2898 - val_accuracy: 0.9062
+Epoch 26/50 - loss: 0.0138 - accuracy: 1.0000 - val_loss: 0.2898 - val_accuracy: 0.9062
+Epoch 27/50 - loss: 0.0138 - accuracy: 1.0000 - val_loss: 0.2898 - val_accuracy: 0.9062
+Epoch 28/50 - loss: 0.0138 - accuracy: 1.0000 - val_loss: 0.2898 - val_accuracy: 0.9062
+Epoch 29/50 - loss: 0.0138 - accuracy: 1.0000 - val_loss: 0.2898 - val_accuracy: 0.9062
+Epoch 30/50 - loss: 0.0138 - accuracy: 1.0000 - val_loss: 0.2898 - val_accuracy: 0.9062
+Epoch 31/50 - loss: 0.0138 - accuracy: 1.0000 - val_loss: 0.2898 - val_accuracy: 0.9062
+Epoch 32/50 - loss: 0.0138 - accuracy: 1.0000 - val_loss: 0.2898 - val_accuracy: 0.9062
+Epoch 33/50 - loss: 0.0138 - accuracy: 1.0000 - val_loss: 0.2898 - val_accuracy: 0.9062
+Epoch 34/50 - loss: 0.0138 - accuracy: 1.0000 - val_loss: 0.2898 - val_accuracy: 0.9062
+Epoch 35/50 - loss: 0.0138 - accuracy: 1.0000 - val_loss: 0.2898 - val_accuracy: 0.9062
+Epoch 36/50 - loss: 0.0138 - accuracy: 1.0000 - val_loss: 0.2898 - val_accuracy: 0.9062
+Epoch 37/50 - loss: 0.0138 - accuracy: 1.0000 - val_loss: 0.2898 - val_accuracy: 0.9062
+Epoch 38/50 - loss: 0.0138 - accuracy: 1.0000 - val_loss: 0.2898 - val_accuracy: 0.9062
+Epoch 39/50 - loss: 0.0138 - accuracy: 1.0000 - val_loss: 0.2898 - val_accuracy: 0.9062
+Epoch 40/50 - loss: 0.0138 - accuracy: 1.0000 - val_loss: 0.2898 - val_accuracy: 0.9062
+Epoch 41/50 - loss: 0.0138 - accuracy: 1.0000 - val_loss: 0.2898 - val_accuracy: 0.9062
+Epoch 42/50 - loss: 0.0138 - accuracy: 1.0000 - val_loss: 0.2898 - val_accuracy: 0.9062
+Epoch 43/50 - loss: 0.0138 - accuracy: 1.0000 - val_loss: 0.2898 - val_accuracy: 0.9062
+Epoch 44/50 - loss: 0.0138 - accuracy: 1.0000 - val_loss: 0.2898 - val_accuracy: 0.9062
+Epoch 45/50 - loss: 0.0138 - accuracy: 1.0000 - val_loss: 0.2898 - val_accuracy: 0.9062
+Epoch 46/50 - loss: 0.0138 - accuracy: 1.0000 - val_loss: 0.2898 - val_accuracy: 0.9062
+Epoch 47/50 - loss: 0.0138 - accuracy: 1.0000 - val_loss: 0.2898 - val_accuracy: 0.9062
+Epoch 48/50 - loss: 0.0138 - accuracy: 1.0000 - val_loss: 0.2898 - val_accuracy: 0.9062
+Epoch 49/50 - loss: 0.0138 - accuracy: 1.0000 - val_loss: 0.2898 - val_accuracy: 0.9062
+Epoch 50/50 - loss: 0.0138 - accuracy: 1.0000 - val_loss: 0.2898 - val_accuracy: 0.9062
+!! TabPFN could not run here -> ImportError cannot import name 'Optional' from 'torch.nn.modules.transformer' (/usr/local/lib/python3.13/dist-packages/torch/nn/modules/transformer.py)
+!! Using fallback model HistGradientBoosting instead. Say this in your report.
+
+########## Notebook cell 23 ##########
+TABLE 2. Performance without hyperparameter optimization (test set = 64 patients)
+                     Precision (mine)  Recall (mine)  Accuracy % (mine)  \
+Model                                                                     
+Logistic Regression            0.8907         0.9177              90.62   
+SVM                            0.8907         0.9177              90.62   
+Naive Bayes                    0.8353         0.8701              84.38   
+Random Forest                  0.8929         0.9286              90.62   
+AdaBoost                       0.8929         0.9286              90.62   
+XGBoost                        0.9074         0.9405              92.19   
+MLP                            0.8583         0.8831              87.50   
+LightGBM                       0.8793         0.9167              89.06   
+Stacking Classifier            0.8415         0.8604              85.94   
+ANN                            0.8583         0.8723              87.50   
+CNN                            0.8294         0.8593              84.38   
+GRU                            0.8907         0.9177              90.62   
+Bi-LSTM                        0.8615         0.8615              87.50   
+TabPFN                         0.8929         0.9286              90.62   
+TabTransformer                 0.8744         0.8950              89.06   
+
+                     Macro F1 (mine)  Accuracy % (paper)  Macro F1 (paper)  \
+Model                                                                        
+Logistic Regression           0.9000               90.62            0.8982   
+SVM                           0.9000               90.62            0.8982   
+Naive Bayes                   0.8381               81.25            0.7922   
+Random Forest                 0.9015               90.62            0.8953   
+AdaBoost                      0.9015               88.54            0.8701   
+XGBoost                       0.9173               92.71            0.9198   
+MLP                           0.8667               83.33            0.8333   
+LightGBM                      0.8859               92.19            0.9124   
+Stacking Classifier           0.8487               93.75            0.9285   
+ANN                           0.8643               79.17            0.7723   
+CNN                           0.8359               81.25            0.7922   
+GRU                           0.9000               81.25            0.7856   
+Bi-LSTM                       0.8615               81.25            0.8084   
+TabPFN                        0.9015               94.79            0.9419   
+TabTransformer                0.8823               89.58            0.8828   
+
+                     Accuracy diff  
+Model                               
+Logistic Regression           0.00  
+SVM                           0.00  
+Naive Bayes                   3.13  
+Random Forest                 0.00  
+AdaBoost                      2.08  
+XGBoost                      -0.52  
+MLP                           4.17  
+LightGBM                     -3.13  
+Stacking Classifier          -7.81  
+ANN                           8.33  
+CNN                           3.13  
+GRU                           9.37  
+Bi-LSTM                       6.25  
+TabPFN                       -4.17  
+TabTransformer               -0.52  
+
+########## Notebook cell 25 ##########
+Pearson Correlation    keeps: ['Haemoglobin', 'ESR', 'WBC', 'Neutrophil', 'Lymphocyte', 'Monocyte', 'Basophil', 'RBC', 'Platelets', 'Gender_Male']
+RFE                    keeps: ['Age', 'Haemoglobin', 'ESR', 'WBC', 'Neutrophil', 'Lymphocyte', 'Monocyte', 'Basophil', 'RBC', 'Platelets']
+SelectKBest (ANOVA)    keeps: ['Haemoglobin', 'ESR', 'WBC', 'Neutrophil', 'Lymphocyte', 'Monocyte', 'Basophil', 'RBC', 'Platelets', 'Gender_Male']
+Chi-Square Test        keeps: ['Haemoglobin', 'ESR', 'WBC', 'Neutrophil', 'Lymphocyte', 'Monocyte', 'Basophil', 'RBC', 'Platelets', 'Gender_Male']
+ExtraTree Classifier   keeps: ['Age', 'Haemoglobin', 'ESR', 'WBC', 'Neutrophil', 'Lymphocyte', 'Monocyte', 'Eosinophil', 'RBC', 'Platelets']
+Logistic Regression    [90.625, 90.625, 90.625, 90.625, 92.188]
+SVM                    [87.5, 85.938, 87.5, 87.5, 89.062]
+Random Forest          [89.062, 90.625, 89.062, 89.062, 92.188]
+Naive Bayes            [82.812, 82.812, 82.812, 82.812, 87.5]
+AdaBoost               [90.625, 90.625, 90.625, 90.625, 90.625]
+XGBoost                [90.625, 90.625, 90.625, 90.625, 92.188]
+MLP                    [89.062, 92.188, 89.062, 89.062, 90.625]
+LightGBM               [90.625, 92.188, 90.625, 90.625, 89.062]
+Stacking Classifier    [92.188, 92.188, 92.188, 92.188, 92.188]
+
+TABLE 3 (mine) - accuracy % after feature selection, k = 10
+                     Pearson Correlation     RFE  SelectKBest (ANOVA)  \
+Logistic Regression               90.625  90.625               90.625   
+SVM                               87.500  85.938               87.500   
+Random Forest                     89.062  90.625               89.062   
+Naive Bayes                       82.812  82.812               82.812   
+AdaBoost                          90.625  90.625               90.625   
+XGBoost                           90.625  90.625               90.625   
+MLP                               89.062  92.188               89.062   
+LightGBM                          90.625  92.188               90.625   
+Stacking Classifier               92.188  92.188               92.188   
+
+                     Chi-Square Test  ExtraTree Classifier  
+Logistic Regression           90.625                92.188  
+SVM                           87.500                89.062  
+Random Forest                 89.062                92.188  
+Naive Bayes                   82.812                87.500  
+AdaBoost                      90.625                90.625  
+XGBoost                       90.625                92.188  
+MLP                           89.062                90.625  
+LightGBM                      90.625                89.062  
+Stacking Classifier           92.188                92.188  
+TABLE 3 (paper)
+                     Pearson Correlation     RFE  SelectKBest (ANOVA)  \
+Logistic Regression               91.667  91.667               91.667   
+SVM                               88.542  88.542               88.542   
+Random Forest                     93.750  92.708               91.667   
+Naive Bayes                       81.250  81.250               81.250   
+AdaBoost                          87.500  88.542               87.500   
+XGBoost                           91.667  93.750               91.667   
+MLP                               89.583  90.625               90.625   
+LightGBM                          91.667  92.708               91.667   
+Stacking Classifier               92.190  93.750               93.750   
+
+                     Chi-Square Test  ExtraTree Classifier  
+Logistic Regression           93.750                91.667  
+SVM                           90.625                88.542  
+Random Forest                 93.750                86.458  
+Naive Bayes                   80.208                91.667  
+AdaBoost                      85.417                88.542  
+XGBoost                       91.667                85.417  
+MLP                           90.625                86.458  
+LightGBM                      90.625                86.458  
+Stacking Classifier           87.500                90.630  
+
+########## Notebook cell 27 ##########
+Logistic Regression  best={'C': 0.1}  CV=88.75%  test=89.06%  (2s)
+SVM                  best={'C': 0.1, 'kernel': 'linear'}  CV=89.64%  test=89.06%  (1s)
+Random Forest        best={'max_depth': 10, 'n_estimators': 150}  CV=90.25%  test=90.62%  (15s)
+AdaBoost             best={'learning_rate': 0.1, 'n_estimators': 150}  CV=87.58%  test=89.06%  (20s)
+XGBoost              best={'learning_rate': 0.3, 'max_depth': 3, 'n_estimators': 100}  CV=90.25%  test=89.06%  (5s)
+LightGBM             best={'colsample_bytree': 1.0, 'learning_rate': 0.1, 'n_estimators': 200, 'num_leaves': 20}  CV=89.95%  test=89.06%  (7s)
+MLP                  best={'activation': 'relu', 'alpha': 0.0001, 'hidden_layer_sizes': (150,)}  CV=90.25%  test=85.94%  (62s)
+Stacking Classifier  best={'MLP__alpha': 0.01, 'XGB__n_estimators': 50, 'final_estimator__learning_rate': 0.1, 'final_estimator__n_estimators': 100}  CV=88.46%  test=85.94%  (71s)
+
+TABLE 4. Accuracy after GridSearchCV
+                                                       Best parameters  \
+Model                                                                    
+Logistic Regression                                         {'C': 0.1}   
+SVM                                     {'C': 0.1, 'kernel': 'linear'}   
+Random Forest                   {'max_depth': 10, 'n_estimators': 150}   
+AdaBoost                   {'learning_rate': 0.1, 'n_estimators': 150}   
+XGBoost              {'learning_rate': 0.3, 'max_depth': 3, 'n_esti...   
+LightGBM             {'colsample_bytree': 1.0, 'learning_rate': 0.1...   
+MLP                  {'activation': 'relu', 'alpha': 0.0001, 'hidde...   
+Stacking Classifier  {'MLP__alpha': 0.01, 'XGB__n_estimators': 50, ...   
+
+                     CV acc %  Test acc %  Paper acc %  
+Model                                                   
+Logistic Regression     88.75       89.06       92.950  
+SVM                     89.64       89.06       92.260  
+Random Forest           90.25       90.62       92.600  
+AdaBoost                87.58       89.06       92.970  
+XGBoost                 90.25       89.06       92.928  
+LightGBM                89.95       89.06       93.750  
+MLP                     90.25       85.94       95.830  
+Stacking Classifier     88.46       85.94       96.880  
+
+########## Notebook cell 29 ##########
+Trial 6 Complete [00h 00m 06s]
+val_accuracy: 0.970588207244873
+
+Best val_accuracy So Far: 0.9852941036224365
+Total elapsed time: 00h 00m 43s
+Best hyperparameters: {'units': 64, 'activation': 'tanh', 'dropout': 0.0, 'optimizer': 'adam', 'learning_rate': 0.01}
+==========================================================================================
+Training GRU (tuned)  (50 epochs)
+==========================================================================================
+Epoch 1/50
+11/11 - 3s - 264ms/step - accuracy: 0.6775 - loss: 0.5958 - val_accuracy: 0.8281 - val_loss: 0.4098
+Epoch 2/50
+11/11 - 0s - 21ms/step - accuracy: 0.8550 - loss: 0.3507 - val_accuracy: 0.9062 - val_loss: 0.2008
+Epoch 3/50
+11/11 - 0s - 33ms/step - accuracy: 0.8817 - loss: 0.2651 - val_accuracy: 0.9219 - val_loss: 0.1733
+Epoch 4/50
+11/11 - 0s - 19ms/step - accuracy: 0.8905 - loss: 0.2463 - val_accuracy: 0.9062 - val_loss: 0.1957
+Epoch 5/50
+11/11 - 0s - 13ms/step - accuracy: 0.8817 - loss: 0.2492 - val_accuracy: 0.9219 - val_loss: 0.1887
+Epoch 6/50
+11/11 - 0s - 13ms/step - accuracy: 0.8935 - loss: 0.2226 - val_accuracy: 0.9062 - val_loss: 0.1918
+Epoch 7/50
+11/11 - 0s - 14ms/step - accuracy: 0.9053 - loss: 0.2242 - val_accuracy: 0.8906 - val_loss: 0.2065
+Epoch 8/50
+11/11 - 0s - 14ms/step - accuracy: 0.9231 - loss: 0.2055 - val_accuracy: 0.9219 - val_loss: 0.1848
+Epoch 9/50
+11/11 - 0s - 14ms/step - accuracy: 0.9083 - loss: 0.2152 - val_accuracy: 0.8750 - val_loss: 0.2198
+Epoch 10/50
+11/11 - 0s - 14ms/step - accuracy: 0.9349 - loss: 0.1871 - val_accuracy: 0.8750 - val_loss: 0.2147
+Epoch 11/50
+11/11 - 0s - 28ms/step - accuracy: 0.9379 - loss: 0.1795 - val_accuracy: 0.9219 - val_loss: 0.1925
+Epoch 12/50
+11/11 - 0s - 13ms/step - accuracy: 0.9497 - loss: 0.1443 - val_accuracy: 0.9062 - val_loss: 0.2373
+Epoch 13/50
+11/11 - 0s - 13ms/step - accuracy: 0.9408 - loss: 0.1517 - val_accuracy: 0.9219 - val_loss: 0.1823
+Epoch 14/50
+11/11 - 0s - 14ms/step - accuracy: 0.9467 - loss: 0.1257 - val_accuracy: 0.8750 - val_loss: 0.2512
+Epoch 15/50
+11/11 - 0s - 14ms/step - accuracy: 0.9467 - loss: 0.1393 - val_accuracy: 0.9062 - val_loss: 0.2567
+Epoch 16/50
+11/11 - 0s - 13ms/step - accuracy: 0.9467 - loss: 0.1221 - val_accuracy: 0.9531 - val_loss: 0.1041
+Epoch 17/50
+11/11 - 0s - 14ms/step - accuracy: 0.9645 - loss: 0.0930 - val_accuracy: 0.9062 - val_loss: 0.2022
+Epoch 18/50
+11/11 - 0s - 13ms/step - accuracy: 0.9467 - loss: 0.1132 - val_accuracy: 0.8906 - val_loss: 0.2406
+Epoch 19/50
+11/11 - 0s - 13ms/step - accuracy: 0.9497 - loss: 0.1070 - val_accuracy: 0.9219 - val_loss: 0.1872
+Epoch 20/50
+11/11 - 0s - 13ms/step - accuracy: 0.9586 - loss: 0.0856 - val_accuracy: 0.9375 - val_loss: 0.1299
+Epoch 21/50
+11/11 - 0s - 13ms/step - accuracy: 0.9675 - loss: 0.0707 - val_accuracy: 0.9219 - val_loss: 0.1405
+Epoch 22/50
+11/11 - 0s - 15ms/step - accuracy: 0.9763 - loss: 0.0579 - val_accuracy: 0.9062 - val_loss: 0.2055
+Epoch 23/50
+11/11 - 0s - 27ms/step - accuracy: 0.9379 - loss: 0.1475 - val_accuracy: 0.9375 - val_loss: 0.1916
+Epoch 24/50
+11/11 - 0s - 14ms/step - accuracy: 0.9260 - loss: 0.2066 - val_accuracy: 0.9062 - val_loss: 0.2873
+Epoch 25/50
+11/11 - 0s - 13ms/step - accuracy: 0.9497 - loss: 0.1413 - val_accuracy: 0.8906 - val_loss: 0.2582
+Epoch 26/50
+11/11 - 0s - 14ms/step - accuracy: 0.9586 - loss: 0.1067 - val_accuracy: 0.8906 - val_loss: 0.2501
+Epoch 27/50
+11/11 - 0s - 13ms/step - accuracy: 0.9763 - loss: 0.0656 - val_accuracy: 0.9062 - val_loss: 0.1902
+Epoch 28/50
+11/11 - 0s - 15ms/step - accuracy: 0.9852 - loss: 0.0402 - val_accuracy: 0.9062 - val_loss: 0.1920
+Epoch 29/50
+11/11 - 0s - 13ms/step - accuracy: 0.9941 - loss: 0.0222 - val_accuracy: 0.9219 - val_loss: 0.2574
+Epoch 30/50
+11/11 - 0s - 13ms/step - accuracy: 0.9911 - loss: 0.0452 - val_accuracy: 0.8750 - val_loss: 0.2742
+Epoch 31/50
+11/11 - 0s - 13ms/step - accuracy: 0.9941 - loss: 0.0427 - val_accuracy: 0.9062 - val_loss: 0.3137
+Epoch 32/50
+11/11 - 0s - 13ms/step - accuracy: 0.9911 - loss: 0.0359 - val_accuracy: 0.9062 - val_loss: 0.2930
+Epoch 33/50
+11/11 - 0s - 14ms/step - accuracy: 0.9852 - loss: 0.0557 - val_accuracy: 0.8906 - val_loss: 0.3111
+Epoch 34/50
+11/11 - 0s - 13ms/step - accuracy: 0.9970 - loss: 0.0310 - val_accuracy: 0.8594 - val_loss: 0.3767
+Epoch 35/50
+11/11 - 0s - 14ms/step - accuracy: 1.0000 - loss: 0.0148 - val_accuracy: 0.8906 - val_loss: 0.3739
+Epoch 36/50
+11/11 - 0s - 14ms/step - accuracy: 1.0000 - loss: 0.0064 - val_accuracy: 0.8906 - val_loss: 0.4393
+Epoch 37/50
+11/11 - 0s - 13ms/step - accuracy: 1.0000 - loss: 0.0029 - val_accuracy: 0.8594 - val_loss: 0.5062
+Epoch 38/50
+11/11 - 0s - 14ms/step - accuracy: 1.0000 - loss: 0.0018 - val_accuracy: 0.8750 - val_loss: 0.5109
+Epoch 39/50
+11/11 - 0s - 14ms/step - accuracy: 1.0000 - loss: 0.0013 - val_accuracy: 0.8906 - val_loss: 0.5168
+Epoch 40/50
+11/11 - 0s - 14ms/step - accuracy: 1.0000 - loss: 0.0010 - val_accuracy: 0.8750 - val_loss: 0.5262
+Epoch 41/50
+11/11 - 0s - 13ms/step - accuracy: 1.0000 - loss: 8.5363e-04 - val_accuracy: 0.8750 - val_loss: 0.5351
+Epoch 42/50
+11/11 - 0s - 15ms/step - accuracy: 1.0000 - loss: 7.4848e-04 - val_accuracy: 0.8750 - val_loss: 0.5423
+Epoch 43/50
+11/11 - 0s - 14ms/step - accuracy: 1.0000 - loss: 6.7008e-04 - val_accuracy: 0.8750 - val_loss: 0.5482
+Epoch 44/50
+11/11 - 0s - 14ms/step - accuracy: 1.0000 - loss: 6.0785e-04 - val_accuracy: 0.8750 - val_loss: 0.5532
+Epoch 45/50
+11/11 - 0s - 13ms/step - accuracy: 1.0000 - loss: 5.5650e-04 - val_accuracy: 0.8750 - val_loss: 0.5577
+Epoch 46/50
+11/11 - 0s - 15ms/step - accuracy: 1.0000 - loss: 5.1307e-04 - val_accuracy: 0.8750 - val_loss: 0.5618
+Epoch 47/50
+11/11 - 0s - 14ms/step - accuracy: 1.0000 - loss: 4.7568e-04 - val_accuracy: 0.8906 - val_loss: 0.5656
+Epoch 48/50
+11/11 - 0s - 15ms/step - accuracy: 1.0000 - loss: 4.4308e-04 - val_accuracy: 0.8906 - val_loss: 0.5691
+Epoch 49/50
+11/11 - 0s - 26ms/step - accuracy: 1.0000 - loss: 4.1434e-04 - val_accuracy: 0.8906 - val_loss: 0.5725
+Epoch 50/50
+11/11 - 0s - 14ms/step - accuracy: 1.0000 - loss: 3.8881e-04 - val_accuracy: 0.8906 - val_loss: 0.5756
+--> GRU (tuned): test accuracy = 89.06%  precision=0.8744  recall=0.8950  macroF1=0.8823
+
+
+TABLE 5. Accuracy after Keras Tuner
+                               Best hyperparameters (mine)  Accuracy % (mine)  \
+Model                                                                           
+CNN      {'activation': 'relu', 'filters': 64, 'units':...              89.06   
+Bi-LSTM  {'activation': 'tanh', 'unit_1': 32, 'unit_2':...              92.19   
+GRU      {'units': 64, 'activation': 'tanh', 'dropout':...              89.06   
+
+         Accuracy % (paper)  
+Model                        
+CNN                   86.53  
+Bi-LSTM               83.33  
+GRU                   83.33  
+
+########## Notebook cell 31 ##########
+Classification report:
+              precision    recall  f1-score   support
+
+Negative (0)     0.7407    0.9091    0.8163        22
+Positive (1)     0.9459    0.8333    0.8861        42
+
+    accuracy                         0.8594        64
+   macro avg     0.8433    0.8712    0.8512        64
+weighted avg     0.8754    0.8594    0.8621        64
+
+Stacking classifier: paper vs reproduction
+             Paper     Mine  Difference
+Accuracy   96.8800  85.9375    -10.9425
+Macro F1    0.9646   0.8512     -0.1134
+Precision  97.7300  84.3343    -13.3957
+Recall     95.4500  87.1212     -8.3288
+AUC         0.9919   0.9643     -0.0276
+
+########## Notebook cell 32 ##########
+Fig 11. LIME: a POSITIVE case  (test patient #23, P(positive) = 1.000, true label = 1)
+   Platelets <= -0.75                  +0.5750
+   Basophil <= -0.06                   -0.3161
+   Haemoglobin > 0.62                  +0.0727
+   -0.64 < WBC <= -0.26                -0.0669
+   RBC > 0.52                          +0.0606
+   -0.87 < Monocyte <= -0.19           -0.0361
+   Age <= -0.69                        -0.0258
+   0.03 < Neutrophil <= 0.93           -0.0235
+   -1.35 < Gender_Male <= 0.74         -0.0174
+   -0.85 < Lymphocyte <= -0.05         -0.0166
+   Eosinophil <= -0.62                 +0.0081
+   -0.56 < ESR <= -0.38                +0.0021
+Fig 12. LIME: a NEGATIVE case  (test patient #2, P(positive) = 0.000, true label = 0)
+   Platelets > 0.93                    +0.5794
+   Basophil <= -0.06                   +0.3697
+   Haemoglobin <= -0.67                +0.0722
+   Age <= -0.69                        +0.0582
+   WBC > 0.32                          -0.0544
+   Neutrophil > 0.93                   +0.0392
+   RBC <= -0.55                        +0.0254
+   -0.56 < ESR <= -0.38                +0.0230
+   Gender_Male <= -1.35                -0.0213
+   Eosinophil <= -0.62                 -0.0091
+   Monocyte <= -0.87                   -0.0004
+   -0.85 < Lymphocyte <= -0.05         +0.0002
+
+########## Notebook cell 33 ##########
+          Recall  Precision  Macro F1  Accuracy
+Stacking   87.12      84.33     85.12     85.94
+MLP        86.04      84.15     84.87     85.94
+LGBM       91.67      87.93     88.59     89.06
+TabPFN     92.86      89.29     90.15     90.62
+Adaboost   91.67      87.93     88.59     89.06
+
+########## Notebook cell 35 ##########
+TABLE 6. Comparison with similar dengue prediction studies
+                             Reference / Data source          Samples  \
+0   [8]  Data from three hospitals of Recife, Brazil              102   
+1  [9]  Real-time patient dataset, hospitals in B...              209   
+2      [10] Tegucigalpa and San Pedro Sula, Honduras              548   
+3  [11] Hematology Laboratory, Kasturba Hospital,...  94 smear images   
+4              [13] Public health system of Paraguay             4332   
+5    [15] Epidemiological Monitoring Center of Yemen             6694   
+6  [16] Health Dept. of Federal Territory of Mala...              N/A   
+7           [17] University of Malaya Medical Centre              170   
+8              This work (paper): CBC reports, Dhaka              320   
+9                THIS REPRODUCTION (my run, seed 42)              320   
+
+                     Classifier Accuracy %      F1  \
+0                           ANN         86     N/A   
+1                 Decision Tree         79    0.79   
+2           Logistic Regression       69.2     N/A   
+3                           SVM      95.74  0.9434   
+4                           ANN         96     N/A   
+5                           ETC      99.12  0.9913   
+6                       XGBoost         81     N/A   
+7  Adaptive Logistic Regression        N/A    0.93   
+8             Stacking Ensemble      96.88  0.9646   
+9             Stacking Ensemble      85.94  0.8512   
+
+                                 Other metrics  
+0             Sensitivity 98%, Specificity 51%  
+1                    Precision 79%, Recall 79%  
+2                            Sensitivity 86.2%  
+3        Sens 98.15%, Spec 92.50%, Prec 94.64%  
+4             Sensitivity 96%, Specificity 97%  
+5              Precision 99.08%, Recall 99.18%  
+6                                          N/A  
+7                   Precision 65%, Recall 100%  
+8    Precision 97.73%, Recall 95.45%, AUC 0.99  
+9  Precision 84.33%, Recall 87.12%, AUC 0.9643  
+
+########## Notebook cell 37 ##########
+Which test-set size can each accuracy of the paper come from?
+                    Table 2 (15 values)  Table 3 (45 values)  \
+only 64 (20% test)                    1                    1   
+only 96 (30% test)                    6                   26   
+both 64 and 96                        8                   18   
+neither                               0                    0   
+
+                    Table 4 (8 values)  
+only 64 (20% test)                   0  
+only 96 (30% test)                   1  
+both 64 and 96                       2  
+neither                              5  
+
+The paper's best result is 62 correct out of 64 patients = 96.88%.
+95% confidence interval (Wilson): 89.3% to 99.1%  -> the real accuracy could be anywhere in this range.
+Reading: many numbers in Table 2 and Table 3 can only come from 96 test patients (a 70:30 split), but Fig 1 and the
+confusion matrix (Fig 9) use 64 test patients (80:20). So the paper mixes two different splits. Table 4 values such as
+92.95 or 92.26 fit neither size, so they look like cross-validation averages. This is one reason why exact numbers are hard to copy.
+
+########## Notebook cell 38 ##########
+Stacking classifier with tuned settings on 20 different 80:20 splits:
+  split seed  0: accuracy = 89.06%
+  split seed  1: accuracy = 79.69%
+  split seed  2: accuracy = 85.94%
+  split seed  3: accuracy = 82.81%
+  split seed  4: accuracy = 85.94%
+  split seed  5: accuracy = 78.12%
+  split seed  6: accuracy = 87.50%
+  split seed  7: accuracy = 82.81%
+  split seed  8: accuracy = 79.69%
+  split seed  9: accuracy = 92.19%
+  split seed 10: accuracy = 87.50%
+  split seed 11: accuracy = 92.19%
+  split seed 12: accuracy = 81.25%
+  split seed 13: accuracy = 84.38%
+  split seed 14: accuracy = 84.38%
+  split seed 15: accuracy = 87.50%
+  split seed 16: accuracy = 84.38%
+  split seed 17: accuracy = 87.50%
+  split seed 18: accuracy = 84.38%
+  split seed 19: accuracy = 90.62%
+
+Mean = 85.39%  | Std = 4.00%  | Min = 78.12%  | Max = 92.19%
+Splits that reach the paper's 96.88%: 0 of 20
+
+########## Notebook cell 39 ##########
+5-fold x 3 repeats = 15 test folds per model. Imputation, scaling and SMOTE are inside each fold.
+Logistic Regression  original 86.56%  | + clinical 86.35%
+Random Forest        original 87.08%  | + clinical 86.46%
+XGBoost              original 85.83%  | + clinical 87.19%
+LightGBM             original 85.83%  | + clinical 87.71%
+MLP                  original 86.46%  | + clinical 86.15%
+Stacking Classifier  original 84.90%  | + clinical 85.00%
+
+N3 / N4. Honest cross-validated performance (mean +- std over folds)
+                    Accuracy % (12 original features)  \
+Model                                                   
+Logistic Regression                     86.56 +- 3.28   
+Random Forest                           87.08 +- 3.80   
+XGBoost                                 85.83 +- 4.40   
+LightGBM                                85.83 +- 4.15   
+MLP                                     86.46 +- 3.53   
+Stacking Classifier                     84.90 +- 4.71   
+
+                    Accuracy % (+ clinical features)  Change (pp)  \
+Model                                                               
+Logistic Regression                    86.35 +- 3.94        -0.21   
+Random Forest                          86.46 +- 3.05        -0.62   
+XGBoost                                87.19 +- 3.84         1.35   
+LightGBM                               87.71 +- 3.44         1.88   
+MLP                                    86.15 +- 4.04        -0.31   
+Stacking Classifier                    85.00 +- 4.53         0.10   
+
+                    Folds improved  AUC (original)  AUC (+ clinical)  \
+Model                                                                  
+Logistic Regression           3/15          0.9429            0.9397   
+Random Forest                 3/15          0.9413            0.9500   
+XGBoost                       9/15          0.9473            0.9514   
+LightGBM                     10/15          0.9468            0.9539   
+MLP                           6/15          0.9237            0.9280   
+Stacking Classifier           7/15          0.9185            0.9276   
+
+                     Macro F1 (original)  
+Model                                     
+Logistic Regression               0.8545  
+Random Forest                     0.8587  
+XGBoost                           0.8454  
+LightGBM                          0.8449  
+MLP                               0.8507  
+Stacking Classifier               0.8320  
+
+########## Notebook cell 40 ##########
+Clinical view of the best stacking model (test set):
+  Sensitivity (positives found)   = 0.833
+  Specificity (negatives found)   = 0.909
+  PPV (positive predictive value) = 0.946
+  NPV (negative predictive value) = 0.741
+  Brier score (lower is better)   = 0.0932
+Top 5 features by permutation importance: ['Platelets', 'Lymphocyte', 'RBC', 'Neutrophil', 'Basophil']
+Paper LIME (Fig 11): Platelets, Neutrophil, Eosinophil, Gender, Haemoglobin, WBC were the most important.
+  0%|          | 0/64 [00:00<?, ?it/s]
+
+########## Notebook cell 42 ##########
+==========================================================================================
+Training FT-Transformer (novelty)  (50 epochs)
+==========================================================================================
+Epoch 1/50
+22/22 - 7s - 313ms/step - accuracy: 0.7811 - loss: 0.4733 - val_accuracy: 0.8750 - val_loss: 0.3314
+Epoch 2/50
+22/22 - 1s - 31ms/step - accuracy: 0.8609 - loss: 0.3374 - val_accuracy: 0.8750 - val_loss: 0.3466
+Epoch 3/50
+22/22 - 1s - 32ms/step - accuracy: 0.8876 - loss: 0.3165 - val_accuracy: 0.8906 - val_loss: 0.2658
+Epoch 4/50
+22/22 - 1s - 27ms/step - accuracy: 0.8994 - loss: 0.2878 - val_accuracy: 0.8750 - val_loss: 0.3167
+Epoch 5/50
+22/22 - 0s - 17ms/step - accuracy: 0.8817 - loss: 0.2716 - val_accuracy: 0.8438 - val_loss: 0.3802
+Epoch 6/50
+22/22 - 0s - 17ms/step - accuracy: 0.9142 - loss: 0.2558 - val_accuracy: 0.8750 - val_loss: 0.3347
+Epoch 7/50
+22/22 - 0s - 17ms/step - accuracy: 0.9142 - loss: 0.2262 - val_accuracy: 0.8750 - val_loss: 0.3468
+Epoch 8/50
+22/22 - 0s - 18ms/step - accuracy: 0.9083 - loss: 0.2284 - val_accuracy: 0.8750 - val_loss: 0.2845
+Epoch 9/50
+22/22 - 0s - 17ms/step - accuracy: 0.9142 - loss: 0.2234 - val_accuracy: 0.8750 - val_loss: 0.2821
+Epoch 10/50
+22/22 - 0s - 17ms/step - accuracy: 0.9053 - loss: 0.2344 - val_accuracy: 0.8906 - val_loss: 0.2388
+Epoch 11/50
+22/22 - 0s - 20ms/step - accuracy: 0.9083 - loss: 0.2225 - val_accuracy: 0.8594 - val_loss: 0.2545
+Epoch 12/50
+22/22 - 0s - 17ms/step - accuracy: 0.9172 - loss: 0.2043 - val_accuracy: 0.8750 - val_loss: 0.2558
+Epoch 13/50
+22/22 - 0s - 18ms/step - accuracy: 0.9112 - loss: 0.2058 - val_accuracy: 0.8281 - val_loss: 0.2388
+Epoch 14/50
+22/22 - 0s - 17ms/step - accuracy: 0.9290 - loss: 0.1837 - val_accuracy: 0.8750 - val_loss: 0.2528
+Epoch 15/50
+22/22 - 0s - 17ms/step - accuracy: 0.9172 - loss: 0.1770 - val_accuracy: 0.8594 - val_loss: 0.2310
+Epoch 16/50
+22/22 - 0s - 18ms/step - accuracy: 0.9290 - loss: 0.1633 - val_accuracy: 0.9062 - val_loss: 0.1857
+Epoch 17/50
+22/22 - 0s - 17ms/step - accuracy: 0.9467 - loss: 0.1388 - val_accuracy: 0.9062 - val_loss: 0.1992
+Epoch 18/50
+22/22 - 0s - 17ms/step - accuracy: 0.9408 - loss: 0.1483 - val_accuracy: 0.8281 - val_loss: 0.3556
+Epoch 19/50
+22/22 - 0s - 17ms/step - accuracy: 0.9467 - loss: 0.1462 - val_accuracy: 0.9062 - val_loss: 0.1716
+Epoch 20/50
+22/22 - 0s - 17ms/step - accuracy: 0.9497 - loss: 0.1300 - val_accuracy: 0.8750 - val_loss: 0.3247
+Epoch 21/50
+22/22 - 0s - 17ms/step - accuracy: 0.9260 - loss: 0.1707 - val_accuracy: 0.9219 - val_loss: 0.3037
+Epoch 22/50
+22/22 - 0s - 18ms/step - accuracy: 0.9379 - loss: 0.1805 - val_accuracy: 0.9219 - val_loss: 0.1716
+Epoch 23/50
+22/22 - 0s - 17ms/step - accuracy: 0.9408 - loss: 0.1679 - val_accuracy: 0.8594 - val_loss: 0.3819
+Epoch 24/50
+22/22 - 0s - 18ms/step - accuracy: 0.9467 - loss: 0.1347 - val_accuracy: 0.9531 - val_loss: 0.1528
+Epoch 25/50
+22/22 - 0s - 17ms/step - accuracy: 0.9497 - loss: 0.1259 - val_accuracy: 0.9062 - val_loss: 0.2992
+Epoch 26/50
+22/22 - 0s - 18ms/step - accuracy: 0.9408 - loss: 0.1502 - val_accuracy: 0.9219 - val_loss: 0.2671
+Epoch 27/50
+22/22 - 0s - 18ms/step - accuracy: 0.9349 - loss: 0.1482 - val_accuracy: 0.9062 - val_loss: 0.2527
+Epoch 28/50
+22/22 - 0s - 17ms/step - accuracy: 0.9645 - loss: 0.0930 - val_accuracy: 0.9219 - val_loss: 0.2492
+Epoch 29/50
+22/22 - 0s - 18ms/step - accuracy: 0.9763 - loss: 0.0778 - val_accuracy: 0.8750 - val_loss: 0.3380
+Epoch 30/50
+22/22 - 0s - 22ms/step - accuracy: 0.9793 - loss: 0.0673 - val_accuracy: 0.8906 - val_loss: 0.3516
+Epoch 31/50
+22/22 - 1s - 31ms/step - accuracy: 0.9675 - loss: 0.0698 - val_accuracy: 0.9062 - val_loss: 0.3286
+Epoch 32/50
+22/22 - 1s - 30ms/step - accuracy: 0.9911 - loss: 0.0541 - val_accuracy: 0.9062 - val_loss: 0.3302
+Epoch 33/50
+22/22 - 1s - 30ms/step - accuracy: 0.9882 - loss: 0.0450 - val_accuracy: 0.8594 - val_loss: 0.4057
+Epoch 34/50
+22/22 - 1s - 30ms/step - accuracy: 0.9734 - loss: 0.0639 - val_accuracy: 0.8750 - val_loss: 0.7095
+Epoch 35/50
+22/22 - 1s - 45ms/step - accuracy: 0.9822 - loss: 0.0604 - val_accuracy: 0.8906 - val_loss: 0.4345
+Epoch 36/50
+22/22 - 0s - 17ms/step - accuracy: 0.9556 - loss: 0.0928 - val_accuracy: 0.8906 - val_loss: 0.5135
+Epoch 37/50
+22/22 - 0s - 18ms/step - accuracy: 0.9793 - loss: 0.0608 - val_accuracy: 0.8750 - val_loss: 0.5356
+Epoch 38/50
+22/22 - 0s - 17ms/step - accuracy: 0.9675 - loss: 0.0787 - val_accuracy: 0.8594 - val_loss: 0.6384
+Epoch 39/50
+22/22 - 0s - 17ms/step - accuracy: 0.9527 - loss: 0.1254 - val_accuracy: 0.8906 - val_loss: 0.6259
+Epoch 40/50
+22/22 - 0s - 17ms/step - accuracy: 0.9675 - loss: 0.1230 - val_accuracy: 0.8594 - val_loss: 0.5394
+Epoch 41/50
+22/22 - 0s - 18ms/step - accuracy: 0.9586 - loss: 0.1082 - val_accuracy: 0.8594 - val_loss: 0.9940
+Epoch 42/50
+22/22 - 0s - 17ms/step - accuracy: 0.9704 - loss: 0.1018 - val_accuracy: 0.8594 - val_loss: 0.6895
+Epoch 43/50
+22/22 - 0s - 17ms/step - accuracy: 0.9763 - loss: 0.0660 - val_accuracy: 0.8594 - val_loss: 0.6147
+Epoch 44/50
+22/22 - 0s - 18ms/step - accuracy: 0.9852 - loss: 0.0436 - val_accuracy: 0.8594 - val_loss: 0.6475
+Epoch 45/50
+22/22 - 0s - 17ms/step - accuracy: 0.9882 - loss: 0.0281 - val_accuracy: 0.8906 - val_loss: 0.6047
+Epoch 46/50
+22/22 - 0s - 17ms/step - accuracy: 0.9941 - loss: 0.0250 - val_accuracy: 0.8906 - val_loss: 0.5892
+Epoch 47/50
+22/22 - 0s - 18ms/step - accuracy: 0.9941 - loss: 0.0166 - val_accuracy: 0.8906 - val_loss: 0.5844
+Epoch 48/50
+22/22 - 0s - 17ms/step - accuracy: 0.9822 - loss: 0.0436 - val_accuracy: 0.8750 - val_loss: 0.7116
+Epoch 49/50
+22/22 - 0s - 18ms/step - accuracy: 0.9970 - loss: 0.0186 - val_accuracy: 0.8906 - val_loss: 0.4603
+Epoch 50/50
+22/22 - 0s - 17ms/step - accuracy: 1.0000 - loss: 0.0133 - val_accuracy: 0.8906 - val_loss: 0.5480
+--> FT-Transformer (novelty): test accuracy = 89.06%  precision=0.8765  recall=0.8842  macroF1=0.8801
+
+Authors' TabTransformer (this run): 89.06 %  vs  feature-token transformer: 89.06 %
+
+########## Notebook cell 44 ##########
+================================================================================
+SUMMARY
+================================================================================
+Dataset: 320 patients, 12 features, test set = 64 patients (80:20 stratified, seed 42)
+Paper  stacking: accuracy 96.88%  F1 0.9646  AUC 0.9919
+Mine   stacking: accuracy 85.94%  F1 0.8512  AUC 0.9643
+Mine   stacking over 20 random splits: mean 85.39% (min 78.12%, max 92.19%)
+Mine   stacking in leakage-free CV: 84.90%
+TabPFN used: TabPFN (fallback: HistGradientBoosting)
+Files saved: figures/*.png and table*.csv
+
+########## Notebook cell 45 ##########
+Current Date: 2026-11-26
+Current Time: 10:29:18
+Dataset Date Range: 2023-08-02 to 2023-09-08
+Unique Dates in Dataset: 17
+Number of Dataset Rows (Records): 320
+Dataset Shape (Rows, Columns): (320, 15)
+
+########## Notebook cell 46 ##########
+Run date and time: 26 Nov 2026, 15:46:27 (PKT)
+Seed: 42 | Test patients: 64
+Stacking accuracy: 85.94% | Macro F1: 0.8512 | AUC: 0.9643
+Confusion matrix:
+ [[20  2]
+ [ 7 35]]
