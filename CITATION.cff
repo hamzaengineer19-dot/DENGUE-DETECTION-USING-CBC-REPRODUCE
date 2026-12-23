@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this code or the audited dataset, please cite it as below."
+title: "Leakage-free re-evaluation of CBC-based dengue detection: code, audited data and fold-level results"
+authors:
+  - family-names: Javaid
+    given-names: Muhammad Hamza
+    affiliation: "School of Electrical Engineering and Computer Science (SEECS), NUST, Islamabad, Pakistan"
+version: d3-final
+date-released: 2026-12-20
+repository-code: "https://github.com/hamzaengineer19-dot/DENGUE-DETECTION-USING-CBC-REPRODUCE"
+license: MIT
