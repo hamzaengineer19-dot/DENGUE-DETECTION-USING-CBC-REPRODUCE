@@ -1,0 +1,6 @@
+metric,TabTransformer mean,TabTransformer SD,FT-Transformer mean,FT-Transformer SD,FT minus Tab,p corrected,FT better in folds
+acc,85.625,3.3512,85.5208,4.1954,-0.1042,0.9696,7/15
+auc,0.9214,0.0327,0.9233,0.0223,0.0019,0.9006,6/15
+f1,0.842,0.0346,0.8377,0.0523,-0.0043,0.9005,7/15
+sens,0.8765,0.0527,0.886,0.0633,0.0095,0.7111,9/15
+spec,0.8163,0.0649,0.7938,0.1149,-0.0225,0.7177,5/15

@@ -1,0 +1,10 @@
+Item,Value
+Patients always or mostly (>=80 %) misclassified by platelets-only LR,35.0
+  of which dengue-positive (missed),19.0
+  of which negative (false alarm),16.0
+  ... and also mostly misclassified by 12-feature LR,26.0
+  ... and also mostly misclassified by stacking,13.0
+Patients mostly misclassified by 12-feature LR but not by platelets-only LR,10.0
+Patients mostly misclassified by platelets-only LR but mostly right with 12-feature LR,3.0
+Median platelets of missed dengue cases (platelets-only LR),152.0
+Median platelets of false alarms (platelets-only LR),110.5

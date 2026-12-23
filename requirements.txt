@@ -1,0 +1,19 @@
+# Versions used to produce every number in the report (Python 3.13)
+numpy==2.5.3
+pandas==3.0.5
+scipy==1.18.1
+scikit-learn==1.9.1
+xgboost==3.4.1
+lightgbm==4.7.0
+imbalanced-learn==0.14.2
+matplotlib==3.11.2
+seaborn==0.13.2
+# only for the transformer scripts (08) and the reproduction notebook
+tensorflow-cpu==2.22.0
+keras==3.16.0
+keras-tuner==1.4.8
+tensorboard
+lime==0.2.0.1
+shap==0.54.1
+nbconvert==7.18.0
+ipykernel

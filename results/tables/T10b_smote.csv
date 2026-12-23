@@ -1,0 +1,25 @@
+model,metric,with SMOTE,without SMOTE,diff (without - with),p corrected
+Logistic Regression,acc,86.6042,87.7708,1.1667,0.4017
+Logistic Regression,auc,0.9441,0.9451,0.001,0.6139
+Logistic Regression,sens,0.867,0.9178,0.0508,0.0005
+Logistic Regression,spec,0.8639,0.7999,-0.064,0.0198
+Random Forest,acc,87.4167,88.8333,1.4167,0.3135
+Random Forest,auc,0.9425,0.9418,-0.0007,0.9008
+Random Forest,sens,0.891,0.9323,0.0414,0.0363
+Random Forest,spec,0.8415,0.803,-0.0385,0.1193
+XGBoost,acc,86.1042,87.1875,1.0833,0.4161
+XGBoost,auc,0.9475,0.9482,0.0007,0.873
+XGBoost,sens,0.879,0.903,0.024,0.1566
+XGBoost,spec,0.8261,0.8115,-0.0146,0.4696
+LightGBM,acc,86.2917,87.0417,0.75,0.5468
+LightGBM,auc,0.9455,0.9471,0.0016,0.7572
+LightGBM,sens,0.8843,0.9049,0.0206,0.1562
+LightGBM,spec,0.8212,0.8036,-0.0176,0.5141
+MLP,acc,86.3542,87.5,1.1458,0.3553
+MLP,auc,0.9268,0.9316,0.0048,0.1242
+MLP,sens,0.8897,0.9115,0.0218,0.126
+MLP,spec,0.8128,0.8042,-0.0086,0.6678
+Stacking (Riya et al. 2024),acc,84.2917,83.9583,-0.3333,0.8836
+Stacking (Riya et al. 2024),auc,0.9256,0.921,-0.0045,0.7643
+Stacking (Riya et al. 2024),sens,0.8758,0.8891,0.0133,0.6293
+Stacking (Riya et al. 2024),spec,0.7792,0.7435,-0.0357,0.4418

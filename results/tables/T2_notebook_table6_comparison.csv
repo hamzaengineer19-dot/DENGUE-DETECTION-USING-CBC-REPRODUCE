@@ -1,0 +1,11 @@
+Reference / Data source,Samples,Classifier,Accuracy %,F1,Other metrics
+"[8]  Data from three hospitals of Recife, Brazil",102,ANN,86,N/A,"Sensitivity 98%, Specificity 51%"
+"[9]  Real-time patient dataset, hospitals in Bangladesh",209,Decision Tree,79,0.79,"Precision 79%, Recall 79%"
+"[10] Tegucigalpa and San Pedro Sula, Honduras",548,Logistic Regression,69.2,N/A,Sensitivity 86.2%
+"[11] Hematology Laboratory, Kasturba Hospital, Manipal",94 smear images,SVM,95.74,0.9434,"Sens 98.15%, Spec 92.50%, Prec 94.64%"
+[13] Public health system of Paraguay,4332,ANN,96,N/A,"Sensitivity 96%, Specificity 97%"
+[15] Epidemiological Monitoring Center of Yemen,6694,ETC,99.12,0.9913,"Precision 99.08%, Recall 99.18%"
+[16] Health Dept. of Federal Territory of Malaysia,N/A,XGBoost,81,N/A,N/A
+[17] University of Malaya Medical Centre,170,Adaptive Logistic Regression,N/A,0.93,"Precision 65%, Recall 100%"
+"This work (paper): CBC reports, Dhaka",320,Stacking Ensemble,96.88,0.9646,"Precision 97.73%, Recall 95.45%, AUC 0.99"
+"THIS REPRODUCTION (my run, seed 42)",320,Stacking Ensemble,85.94,0.8512,"Precision 84.33%, Recall 87.12%, AUC 0.9643"

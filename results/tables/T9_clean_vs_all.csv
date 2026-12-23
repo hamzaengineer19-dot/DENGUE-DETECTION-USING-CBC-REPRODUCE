@@ -1,0 +1,13 @@
+model,features,acc | all 320 rows,acc | clean 307 rows,auc | all 320 rows,auc | clean 307 rows
+LightGBM,+ Ratios (clinical),87.062,85.507,0.948,0.938
+LightGBM,Base (12),86.292,85.38,0.945,0.936
+Logistic Regression,+ Ratios (clinical),86.333,86.461,0.942,0.946
+Logistic Regression,Base (12),86.604,86.481,0.944,0.948
+Platelet cut-off,Base (12),89.208,88.376,0.88,0.87
+Platelets-only LR,Base (12),88.75,88.44,0.957,0.952
+Random Forest,+ Ratios (clinical),86.354,85.531,0.949,0.941
+Random Forest,Base (12),87.417,86.852,0.942,0.936
+Stacking (Riya et al. 2024),+ Ratios (clinical),84.458,84.038,0.926,0.923
+Stacking (Riya et al. 2024),Base (12),84.292,83.508,0.926,0.925
+XGBoost,+ Ratios (clinical),86.917,85.617,0.949,0.94
+XGBoost,Base (12),86.104,84.684,0.947,0.937

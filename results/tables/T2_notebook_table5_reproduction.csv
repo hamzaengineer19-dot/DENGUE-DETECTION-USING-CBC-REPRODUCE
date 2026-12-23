@@ -1,0 +1,4 @@
+Model,Accuracy % (mine),Accuracy % (paper)
+CNN,87.5,86.53
+Bi-LSTM,92.19,83.33
+GRU,96.88,83.33

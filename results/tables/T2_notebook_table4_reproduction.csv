@@ -1,0 +1,9 @@
+Model,CV acc %,Test acc %,Paper acc %
+Logistic Regression,88.75,89.06,92.95
+SVM,89.64,89.06,92.26
+Random Forest,90.25,90.62,92.6
+AdaBoost,87.58,89.06,92.97
+XGBoost,90.25,89.06,92.928
+LightGBM,89.95,89.06,93.75
+MLP,90.25,85.94,95.83
+Stacking Classifier,88.46,85.94,96.88

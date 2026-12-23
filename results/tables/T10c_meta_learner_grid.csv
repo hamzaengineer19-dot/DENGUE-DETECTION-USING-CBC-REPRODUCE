@@ -1,0 +1,13 @@
+model,acc mean,acc std,auc mean,auc std
+"n_estimators=100, learning_rate=0.05",84.6181,4.0657,0.9293,0.0303
+"n_estimators=100, learning_rate=0.1",84.2708,4.5603,0.924,0.0308
+"n_estimators=100, learning_rate=0.2",84.1667,4.2609,0.9164,0.0357
+"n_estimators=200, learning_rate=0.05",84.0278,4.3928,0.9236,0.0303
+"n_estimators=200, learning_rate=0.1",84.0278,4.7683,0.9186,0.0337
+"n_estimators=200, learning_rate=0.2",84.1319,4.3556,0.9056,0.0406
+"n_estimators=25, learning_rate=0.05",85.5556,3.9718,0.9352,0.0277
+"n_estimators=25, learning_rate=0.1",85.625,3.836,0.9352,0.0271
+"n_estimators=25, learning_rate=0.2",84.6181,4.2132,0.9286,0.0305
+"n_estimators=50, learning_rate=0.05",85.4167,3.9416,0.9359,0.0273
+"n_estimators=50, learning_rate=0.1",84.2361,4.1584,0.9303,0.0292
+"n_estimators=50, learning_rate=0.2",83.9931,4.5816,0.9232,0.0304

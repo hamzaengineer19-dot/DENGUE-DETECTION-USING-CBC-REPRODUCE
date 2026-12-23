@@ -1,0 +1,81 @@
+Subgroup,Level,n,positive,model,acc mean,acc SD (repeats)
+Gender,Female,120,67,Platelets-only LR,93.94,0.49
+Gender,Female,120,67,Platelet cut-off,94.11,1.32
+Gender,Female,120,67,Logistic Regression,91.72,0.92
+Gender,Female,120,67,Random Forest,90.28,1.56
+Gender,Female,120,67,XGBoost,88.89,1.63
+Gender,Female,120,67,Stacking (Riya et al. 2024),86.83,2.58
+Gender,Female,120,67,GA-DT (Haque et al. 2025),88.5,1.45
+Gender,Female,120,67,BSA-GB (Das et al. 2025),88.11,1.82
+Gender,Male,200,144,Platelets-only LR,85.63,0.52
+Gender,Male,200,144,Platelet cut-off,86.27,0.37
+Gender,Male,200,144,Logistic Regression,83.53,0.61
+Gender,Male,200,144,Random Forest,85.7,1.46
+Gender,Male,200,144,XGBoost,84.43,1.37
+Gender,Male,200,144,Stacking (Riya et al. 2024),82.77,2.22
+Gender,Male,200,144,GA-DT (Haque et al. 2025),82.93,1.85
+Gender,Male,200,144,BSA-GB (Das et al. 2025),84.5,1.64
+Age group,18-59 y,260,182,Platelets-only LR,88.08,0.44
+Age group,18-59 y,260,182,Platelet cut-off,88.69,0.79
+Age group,18-59 y,260,182,Logistic Regression,85.97,0.52
+Age group,18-59 y,260,182,Random Forest,87.15,1.17
+Age group,18-59 y,260,182,XGBoost,85.85,1.15
+Age group,18-59 y,260,182,Stacking (Riya et al. 2024),84.03,1.98
+Age group,18-59 y,260,182,GA-DT (Haque et al. 2025),84.0,1.16
+Age group,18-59 y,260,182,BSA-GB (Das et al. 2025),85.03,1.62
+Age group,<18 y,30,12,Platelets-only LR,93.33,0.0
+Age group,<18 y,30,12,Platelet cut-off,92.89,1.72
+Age group,<18 y,30,12,Logistic Regression,91.11,3.71
+Age group,<18 y,30,12,Random Forest,88.44,3.53
+Age group,<18 y,30,12,XGBoost,87.11,2.78
+Age group,<18 y,30,12,Stacking (Riya et al. 2024),82.67,4.91
+Age group,<18 y,30,12,GA-DT (Haque et al. 2025),88.89,4.3
+Age group,<18 y,30,12,BSA-GB (Das et al. 2025),90.44,2.78
+Age group,>=60 y,30,17,Platelets-only LR,90.0,0.0
+Age group,>=60 y,30,17,Platelet cut-off,90.0,0.0
+Age group,>=60 y,30,17,Logistic Regression,87.56,3.88
+Age group,>=60 y,30,17,Random Forest,88.67,1.69
+Age group,>=60 y,30,17,XGBoost,87.33,2.58
+Age group,>=60 y,30,17,Stacking (Riya et al. 2024),88.22,4.69
+Age group,>=60 y,30,17,GA-DT (Haque et al. 2025),90.0,2.52
+Age group,>=60 y,30,17,BSA-GB (Das et al. 2025),88.44,3.3
+Platelet band,100-149,51,27,Platelets-only LR,64.71,2.22
+Platelet band,100-149,51,27,Platelet cut-off,67.58,4.12
+Platelet band,100-149,51,27,Logistic Regression,57.39,2.62
+Platelet band,100-149,51,27,Random Forest,52.68,5.23
+Platelet band,100-149,51,27,XGBoost,46.41,4.78
+Platelet band,100-149,51,27,Stacking (Riya et al. 2024),53.07,5.62
+Platelet band,100-149,51,27,GA-DT (Haque et al. 2025),46.27,5.12
+Platelet band,100-149,51,27,BSA-GB (Das et al. 2025),46.54,7.65
+Platelet band,<100,174,170,Platelets-only LR,97.7,0.0
+Platelet band,<100,174,170,Platelet cut-off,97.7,0.0
+Platelet band,<100,174,170,Logistic Regression,97.16,0.51
+Platelet band,<100,174,170,Random Forest,96.82,0.61
+Platelet band,<100,174,170,XGBoost,96.25,0.81
+Platelet band,<100,174,170,Stacking (Riya et al. 2024),95.02,1.16
+Platelet band,<100,174,170,GA-DT (Haque et al. 2025),96.48,1.15
+Platelet band,<100,174,170,BSA-GB (Das et al. 2025),96.32,0.78
+Platelet band,>=150,95,14,Platelets-only LR,85.26,0.0
+Platelet band,>=150,95,14,Platelet cut-off,85.26,0.0
+Platelet band,>=150,95,14,Logistic Regression,82.95,0.44
+Platelet band,>=150,95,14,Random Forest,88.84,1.53
+Platelet band,>=150,95,14,XGBoost,88.84,1.53
+Platelet band,>=150,95,14,Stacking (Riya et al. 2024),81.4,3.41
+Platelet band,>=150,95,14,GA-DT (Haque et al. 2025),84.84,1.63
+Platelet band,>=150,95,14,BSA-GB (Das et al. 2025),87.79,1.94
+ESR recorded,missing,49,30,Platelets-only LR,91.84,0.0
+ESR recorded,missing,49,30,Platelet cut-off,91.84,0.0
+ESR recorded,missing,49,30,Logistic Regression,92.11,1.87
+ESR recorded,missing,49,30,Random Forest,92.79,2.02
+ESR recorded,missing,49,30,XGBoost,92.38,2.5
+ESR recorded,missing,49,30,Stacking (Riya et al. 2024),88.98,2.87
+ESR recorded,missing,49,30,GA-DT (Haque et al. 2025),92.11,2.54
+ESR recorded,missing,49,30,BSA-GB (Das et al. 2025),91.43,2.07
+ESR recorded,recorded,271,181,Platelets-only LR,88.19,0.42
+ESR recorded,recorded,271,181,Platelet cut-off,88.73,0.77
+ESR recorded,recorded,271,181,Logistic Regression,85.61,0.5
+ESR recorded,recorded,271,181,Random Forest,86.45,1.11
+ESR recorded,recorded,271,181,XGBoost,84.97,1.08
+ESR recorded,recorded,271,181,Stacking (Riya et al. 2024),83.44,1.9
+ESR recorded,recorded,271,181,GA-DT (Haque et al. 2025),83.74,1.38
+ESR recorded,recorded,271,181,BSA-GB (Das et al. 2025),84.85,1.49

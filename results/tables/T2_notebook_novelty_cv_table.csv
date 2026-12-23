@@ -1,0 +1,7 @@
+Model,Accuracy % (12 original features),Accuracy % (+ clinical features),Change (pp),Folds improved,AUC (original),AUC (+ clinical),Macro F1 (original)
+Logistic Regression,86.56 +- 3.28,86.35 +- 3.94,-0.21,3/15,0.9429,0.9397,0.8545
+Random Forest,87.08 +- 3.80,86.46 +- 3.05,-0.62,3/15,0.9413,0.95,0.8587
+XGBoost,85.83 +- 4.40,87.19 +- 3.84,1.35,9/15,0.9473,0.9514,0.8454
+LightGBM,85.83 +- 4.15,87.71 +- 3.44,1.88,10/15,0.9468,0.9539,0.8449
+MLP,86.46 +- 3.53,86.15 +- 4.04,-0.31,6/15,0.9237,0.928,0.8507
+Stacking Classifier,84.90 +- 4.71,85.21 +- 4.72,0.31,7/15,0.9185,0.928,0.832

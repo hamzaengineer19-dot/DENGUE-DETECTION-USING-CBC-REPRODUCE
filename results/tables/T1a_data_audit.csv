@@ -1,0 +1,11 @@
+Item,Value
+Records,320
+Dengue-positive,211
+Dengue-negative,109
+Exact duplicate records,8
+All duplicate records flagged (exact + repeated serial),11
+Corrupted rows (differential > 130 % or RBC <= 0),2
+Missing ESR,49
+Seed-42 holdout: test patients with an exact copy in training,1
+Clean records,307
+Clean positive,207

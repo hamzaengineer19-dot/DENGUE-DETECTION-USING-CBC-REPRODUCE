@@ -1,0 +1,43 @@
+model,features,metric,diff vs platelets-only LR,p corrected,p Holm
+BSA-GB (Das et al. 2025),Base (12),acc,-2.895833,0.129845,1.0
+BSA-GB (Das et al. 2025),Base (12),auc,-0.009336,0.306871,1.0
+GA-DT (Haque et al. 2025),Base (12),acc,-3.729167,0.064876,1.0
+GA-DT (Haque et al. 2025),Base (12),auc,-0.073378,0.000698,0.013954
+LightGBM,+ Ratios (D2 prototype),acc,-1.625,0.35908,1.0
+LightGBM,+ Ratios (D2 prototype),auc,-0.006361,0.404444,1.0
+LightGBM,+ Ratios (clinical),acc,-1.6875,0.403104,1.0
+LightGBM,+ Ratios (clinical),auc,-0.008494,0.274104,1.0
+LightGBM,Base (12),acc,-2.458333,0.209659,1.0
+LightGBM,Base (12),auc,-0.011322,0.210631,1.0
+Logistic Regression,+ Ratios (D2 prototype),acc,-2.416667,0.153082,1.0
+Logistic Regression,+ Ratios (D2 prototype),auc,-0.014588,0.165571,1.0
+Logistic Regression,+ Ratios (clinical),acc,-2.416667,0.139047,1.0
+Logistic Regression,+ Ratios (clinical),auc,-0.014601,0.186232,1.0
+Logistic Regression,Base (12),acc,-2.145833,0.203197,1.0
+Logistic Regression,Base (12),auc,-0.012719,0.226164,1.0
+MLP,+ Ratios (D2 prototype),acc,-2.375,0.241998,1.0
+MLP,+ Ratios (D2 prototype),auc,-0.026131,0.050066,0.750993
+MLP,+ Ratios (clinical),acc,-2.729167,0.186486,1.0
+MLP,+ Ratios (clinical),auc,-0.025325,0.057206,0.800881
+MLP,Base (12),acc,-2.395833,0.244795,1.0
+MLP,Base (12),auc,-0.030016,0.031469,0.538026
+Platelet cut-off,Base (12),acc,0.458333,0.539228,1.0
+Platelet cut-off,Base (12),auc,-0.076715,3e-06,6.7e-05
+Random Forest,+ Ratios (D2 prototype),acc,-2.020833,0.182491,1.0
+Random Forest,+ Ratios (D2 prototype),auc,-0.00648,0.395408,1.0
+Random Forest,+ Ratios (clinical),acc,-2.395833,0.089147,1.0
+Random Forest,+ Ratios (clinical),auc,-0.007623,0.294442,1.0
+Random Forest,Base (12),acc,-1.333333,0.430304,1.0
+Random Forest,Base (12),auc,-0.014327,0.134049,1.0
+Stacking (Riya et al. 2024),+ Ratios (D2 prototype),acc,-3.604167,0.120487,1.0
+Stacking (Riya et al. 2024),+ Ratios (D2 prototype),auc,-0.026014,0.046142,0.738268
+Stacking (Riya et al. 2024),+ Ratios (clinical),acc,-4.291667,0.069342,1.0
+Stacking (Riya et al. 2024),+ Ratios (clinical),auc,-0.030904,0.02989,0.538026
+Stacking (Riya et al. 2024),Base (12),acc,-4.458333,0.05966,1.0
+Stacking (Riya et al. 2024),Base (12),auc,-0.031242,0.025459,0.483724
+XGBoost,+ Ratios (D2 prototype),acc,-1.5,0.388983,1.0
+XGBoost,+ Ratios (D2 prototype),auc,-0.004356,0.502732,1.0
+XGBoost,+ Ratios (clinical),acc,-1.833333,0.319245,1.0
+XGBoost,+ Ratios (clinical),auc,-0.008026,0.26711,1.0
+XGBoost,Base (12),acc,-2.645833,0.177123,1.0
+XGBoost,Base (12),auc,-0.009328,0.214571,1.0

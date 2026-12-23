@@ -1,0 +1,13 @@
+Model,"Training time (s), median",Inference latency (ms / patient),Learned parameters,Serialized size (kB)
+Platelet cut-off,0.0019,0.0595,1,1.4209
+Platelets-only LR,0.0029,0.0706,2,0.7695
+Logistic Regression,0.0042,0.0622,13,0.7832
+Random Forest,0.124,5.2212,10238,845.8135
+XGBoost,0.0296,0.1241,2060,143.4492
+LightGBM,0.0313,0.2999,5832,348.9502
+MLP,0.2373,0.0642,1401,60.1816
+Stacking (Riya et al. 2024),0.8944,1.1998,5620,331.5518
+GA-DT (Haque et al. 2025),1.1326,0.0568,23,2.1807
+BSA-GB (Das et al. 2025),16.2995,0.1418,1224,117.2969
+TabTransformer (Riya et al. 2024),12.4591,19.7865,44833,175.1289
+FT-Transformer (feature tokens),12.1533,15.5749,45185,176.5039
